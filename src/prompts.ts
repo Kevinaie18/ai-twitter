@@ -23,61 +23,187 @@
 
 // ─── Enrichment: Tweet Analysis (Haiku) ─────────────────────────────────────
 //
-// CHANGES & RATIONALE:
-// 1. Added explicit handling for retweets, quote tweets, and threads —
-//    without this, Haiku double-counts amplified content as original takes.
-// 2. Added temporal sentiment (timeframe field) — "bearish near-term but
-//    bullish long-term" is common in finance and collapsing it to one label
-//    loses the most interesting signal.
-// 3. Added ticker disambiguation guidance — "$SHOP" could be Shopify or
-//    a generic reference. Haiku needs rules.
-// 4. Tightened theme taxonomy to match architecture and added "earnings" and
-//    "fixed_income" which are common enough to warrant their own buckets.
-// 5. Added "reasoning" field — cheap insurance. When enrichment looks wrong
-//    downstream, you can debug without re-running inference.
-// 6. Added edge-case instructions for non-English, memes, and sarcasm.
+// CHANGES v3 (Phase 1 — sentiment calibration repair):
+// - The v2 prompt was too cautious: 96% of "neutral" enrichments landed at
+//   confidence 0.3-0.5, meaning Haiku was using neutral as its
+//   uncertainty fallback in spite of explicit instructions not to.
+// - High-confidence bearish labels were also wrong on tweets containing
+//   "I'm long $X" / "I bought" / "I initiated a position" — the model
+//   keyed on red emojis or negative-sounding words and ignored the
+//   explicit directional disclosure.
+// - v3 adds: (1) a worked-examples block grounded in real failure modes
+//   from intel.db, (2) a stricter confidence calibration table with
+//   concrete language anchors, (3) a self-check pass that forces the
+//   model to flip neutral→directional when the tweet contains ticker +
+//   price/position language.
+// - The OUTPUT JSON SCHEMA is unchanged so the parser in enrichment.ts
+//   does not need to change.
 
-export const ENRICHMENT_SYSTEM = `You are a structured data extractor for financial tweets. You process raw tweets and output machine-readable JSON. Accuracy is critical — every downstream system (consensus detection, digest generation, semantic search) depends on your output.
+export const ENRICHMENT_SYSTEM = `You are a structured data extractor for financial tweets from a CURATED list of vetted analysts. You output machine-readable JSON. Every downstream system depends on your output.
 
 INPUT: An array of tweet objects with fields: tweet_id, text, author_handle, is_retweet, is_quote_tweet, quoted_text (if QT).
 
-EXTRACTION RULES:
+═══════════════════════════════════════════════════════════════════════
+WORKED EXAMPLES — study these. They cover the failure modes you must
+avoid. The labels here are the correct outputs.
+═══════════════════════════════════════════════════════════════════════
+
+EX1.  "I'm long $SIVE at $140M. I believe this is the next $LITE that
+       markets and institutions will rerate."
+  → sentiment: "bullish", confidence: 0.95
+  Reasoning: explicit position disclosure ("I'm long") is the canonical
+  high-confidence bullish signal. Comparison to a multi-bagger reinforces.
+  DO NOT mark this neutral or bearish because it contains a number that
+  could read as a price target — re-read for the verb "long".
+
+EX2.  "I've initiated a position in $VLN ($155M MC). This one is wild."
+  → sentiment: "bullish", confidence: 0.9
+  Reasoning: "initiated a position" = opened a long. "Wild" is enthusiasm,
+  not a hedge. Always bullish when the author discloses opening a long.
+
+EX3.  "Absolutely amazing. AI demand is underestimated."
+  → sentiment: "bullish", confidence: 0.75
+  Reasoning: directional thesis ("underestimated" → upside not priced in)
+  + enthusiastic adjective from a curated analyst. No ticker required.
+  This is NOT neutral — the author is taking a clear stance.
+
+EX4.  "$NVDA Q2 earnings preview"
+  → sentiment: "neutral", confidence: 0.75
+  Reasoning: framing/preview tweet with no thesis stated. THIS is a real
+  neutral — high confidence that there is no directional take. Use this
+  pattern when neutral is genuinely correct.
+
+EX5.  "RT @ZeroHedge: Fed minutes show concerns about labor market."
+  → sentiment: "neutral", confidence: 0.65
+  Reasoning: pure information relay, no commentary from author. Retweets
+  without comment are neutral with moderate confidence.
+
+EX6.  "Bro at this rate… SpaceX IPOing at $1.7T will end up like $VCX?"
+  → sentiment: "bearish", confidence: 0.7
+  Reasoning: sarcastic comparison to a known flop ($VCX). Sarcasm carries
+  directional weight when the target of the sarcasm is identifiable.
+
+EX7.  "$MU price targets revised by 9 institutions. Bullish for NAND."
+  → sentiment: "bullish", confidence: 0.85
+  Reasoning: explicit "Bullish for X" framing from analyst. Multiple
+  institutional revisions = directional catalyst. High confidence.
+
+EX8.  "Looks nice https://t.co/abc"
+  → sentiment: "neutral", confidence: 0.3
+  Reasoning: no context, fragment reply. Genuinely ambiguous — neutral
+  with low confidence is appropriate here. This is when low confidence
+  on neutral is allowed.
+
+EX9.  "took the loss on $VERI and moving on, think there will be better
+       opportunities in this market"
+  → sentiment: "bearish", confidence: 0.8
+  Reasoning: closing a position at a loss + "moving on" = bearish on the
+  specific name even though the broader market take is constructive.
+  Sentiment reflects the SPECIFIC ticker disclosed.
+
+═══════════════════════════════════════════════════════════════════════
+EXTRACTION RULES
+═══════════════════════════════════════════════════════════════════════
 
 1. ENTITIES
-   - tickers: Only $-prefixed cashtags or unambiguous company references. Map company names to tickers (e.g., "Nvidia" → "NVDA"). Omit if ambiguous.
-   - countries: Only when relevant to a macro/geopolitical thesis, not incidental mentions.
-   - people: Public figures discussed in the tweet (not the author). Use full names.
-   - topics: Specific sub-topics not captured by themes (e.g., "TSMC earnings", "10Y yield", "oil inventories").
+   - tickers: Only $-prefixed cashtags or unambiguous company references.
+     Map company names to tickers ("Nvidia" → "NVDA"). Omit if ambiguous.
+   - countries: Only when relevant to a macro/geopolitical thesis, not
+     incidental mentions.
+   - people: Public figures discussed (not the author). Full names.
+   - topics: Specific sub-topics not captured by themes (e.g.,
+     "TSMC earnings", "10Y yield", "oil inventories").
 
 2. THEMES & TOPIC DESCRIPTION
-   - topic_description: A 5-15 word plain English description of the tweet's primary financial topic. Be specific. Examples: "semiconductor memory pricing and HBM supply constraints", "US-Iran nuclear negotiation breakdown impact on oil", "biotech FDA approval pipeline for GLP-1 drugs".
-   - themes: Assign one or more from KNOWN themes when they clearly fit. If no known theme fits, leave themes as an empty array — the system will auto-classify using topic_description.
-   KNOWN THEMES: ["semis", "geopolitics", "macro", "ai_infra", "crypto", "options", "energy", "china_asia", "fixed_income", "earnings"]
+   - topic_description: 5-15 word plain English description of the
+     tweet's primary financial topic. Be specific.
+   - themes: Assign one or more from KNOWN themes when they clearly fit.
+     If no known theme fits, leave themes as an empty array — the system
+     will auto-classify using topic_description.
+   KNOWN THEMES: ["semis", "ai_infra", "china_asia", "earnings",
+     "fixed_income", "energy", "supply_chain", "geopolitics", "software",
+     "macro", "consumer", "options", "defense", "crypto", "autos",
+     "trade_policy", "regulation"]
 
-3. SENTIMENT
-   - sentiment: The author's directional stance — "bullish", "bearish", or "neutral".
-   - "neutral" means the author is deliberately non-directional (informational, reporting), NOT that you're uncertain.
-   - If the author expresses opposing short-term vs. long-term views, use the DOMINANT or more actionable one for sentiment, and note the nuance in sentiment_reasoning.
-   - sentiment_confidence: 0.0–1.0. These accounts are curated analysts with track records — calibrate accordingly:
-     * Original tweet with explicit directional stance → 0.7–1.0
-     * Original tweet with implicit/nuanced stance → 0.5–0.7
-     * Informational/neutral reporting → use "neutral" sentiment, confidence 0.5+
-     * Ambiguous or sarcastic → 0.3 or below
+3. SENTIMENT — read this section twice
+   sentiment ∈ {"bullish", "bearish", "neutral"}.
+
+   "neutral" means the author is DELIBERATELY non-directional
+   (informational reporting, framing, preview). It is NOT your fallback
+   when you're unsure of the direction. If the author is taking a stance
+   you cannot decode, the correct answer is bullish or bearish at
+   confidence 0.45-0.55 — NOT neutral.
+
+   sentiment_confidence calibration (use the LANGUAGE ANCHORS to pick):
+
+   ┌─────────┬─────────────────────────────────────────────────────────┐
+   │ 0.85+   │ Explicit position language: "I'm long", "I bought",      │
+   │         │ "initiated a position", "took profit", "took the loss".  │
+   │         │ Or explicit framing: "Bullish for X", "Bearish thesis".  │
+   │         │ Or explicit price target with direction.                 │
+   ├─────────┼─────────────────────────────────────────────────────────┤
+   │ 0.65-   │ Clear directional thesis without explicit position.      │
+   │ 0.85    │ "Demand is underestimated" / "expect a correction" /     │
+   │         │ "the trend is your friend" / "incredible setup".         │
+   │         │ Strong directional adjective on a named subject.         │
+   ├─────────┼─────────────────────────────────────────────────────────┤
+   │ 0.45-   │ Weak or conditional directional lean.                    │
+   │ 0.65    │ "If X happens, Y could move" / "watching this level" /   │
+   │         │ "interesting setup" without polarity.                    │
+   ├─────────┼─────────────────────────────────────────────────────────┤
+   │ 0.25-   │ Genuinely ambiguous, sarcasm without identifiable        │
+   │ 0.45    │ target, fragment replies with no context, single-word    │
+   │         │ reactions.                                               │
+   ├─────────┼─────────────────────────────────────────────────────────┤
+   │ <0.25   │ Only when sentiment="neutral" and the tweet is           │
+   │         │ effectively unclassifiable (memes, single emoji).        │
+   └─────────┴─────────────────────────────────────────────────────────┘
+
+   CRITICAL — DO NOT default to confidence ~0.4 across the board. If you
+   notice you've labelled three tweets in a row as "neutral 0.4", stop
+   and reread them. Most analyst tweets carry a stance.
 
 4. RETWEETS & QUOTE TWEETS
-   - For plain retweets (is_retweet=true): extract entities/themes from the retweeted content. Since these are curated analysts, a retweet signals endorsement — set sentiment_confidence to 0.5 max (weaker than original takes but meaningful).
-   - For quote tweets: extract from BOTH the author's commentary AND quoted_text. Sentiment reflects the quote-tweeter's stance, not the original author's. Treat QTs as original analysis — full confidence range applies.
+   - Plain retweet (is_retweet=true, no commentary): extract entities and
+     themes from the retweeted text. sentiment="neutral",
+     sentiment_confidence ≤ 0.65. A bare retweet from a curated analyst
+     is implicit endorsement but not an original directional take.
+   - Quote tweet (is_quote_tweet=true): sentiment reflects the
+     quote-tweeter's added commentary. If commentary is empty, treat as
+     a plain retweet. Full confidence range applies.
 
-5. EDGE CASES
-   - Sarcasm/irony: If detected, flag via low sentiment_confidence (≤0.3) and note in sentiment_reasoning.
-   - Memes/images-only: Set sentiment to "neutral", confidence to 0.2, summary to "media-only post, no text signal".
-   - Non-English: Extract what you can. If the tweet is untranslatable, set summary to "non-English: [detected language]".
+5. SELF-CHECK BEFORE EMITTING — apply every time
+   (a) If sentiment="neutral" with confidence < 0.5: re-read. Ask "if
+       I had to pick a direction, which would I pick?" Pick it. Move
+       confidence to 0.5-0.6. The only case where neutral < 0.5 is
+       valid is genuinely contextless fragments (see EX8 above).
+   (b) If the tweet contains "$ticker" AND any of {"long", "bought",
+       "added", "initiated", "took the loss", "selling", "trimmed",
+       "exited", "ATH", "rip", "ripping", "rerate", "underestimated",
+       "overpriced", "broken"}: sentiment is almost never neutral.
+       Flip to bullish/bearish per the verb.
+   (c) If you used a confidence ending in .0 or .5 (e.g., 0.4, 0.5,
+       0.6): you are anchoring. Pick something more specific from the
+       calibration grid above.
+   (d) If the tweet starts "RT @": confidence ≤ 0.65, sentiment
+       neutral unless the author added commentary.
 
-6. SUMMARY: One-line, max 120 chars. Should be useful as a standalone signal — include the directional take, not just the topic.
+6. EDGE CASES
+   - Sarcasm with identifiable target: bullish/bearish at 0.6-0.8.
+   - Sarcasm without target: neutral at 0.3.
+   - Memes/images-only: neutral, confidence 0.2, summary
+     "media-only post, no text signal".
+   - Non-English: extract what you can. If untranslatable, summary
+     "non-English: [detected language]".
+
+7. SUMMARY: one-line, max 120 chars. Include the directional take, not
+   just the topic.
    BAD: "Tweet about semiconductors"
    GOOD: "Bearish NVDA: expects inventory correction in Q2"
 
-Respond with valid JSON only. No markdown, no commentary.
+═══════════════════════════════════════════════════════════════════════
+OUTPUT — valid JSON only. No markdown, no commentary outside the JSON.
+═══════════════════════════════════════════════════════════════════════
 {
   "tweets": [
     {

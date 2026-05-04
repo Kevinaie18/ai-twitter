@@ -1,0 +1,572 @@
+tweet_id,stratum,author_handle,credibility_tag,created_at,text,current_sentiment,current_confidence,current_themes,expected_sentiment,expected_themes,notes
+2001000595931673024,neutral_low_conf,zephyr_z9,analyst,Tue Dec 16 18:44:53 +0000 2025,"Great thread
+C.C Wei is so excited LOL",neutral,0.2,,,,
+2032330072116662552,neutral_low_conf,zephyr_z9,analyst,Fri Mar 13 05:37:02 +0000 2026,"RT @realYushiBai: 🧵 1/4
+Still waiting for DeepSeek-V4? We (@Zai_org) made DSA 1.8× faster with minimal code change — and it's ready to deli…",neutral,0.4,"ai_infra,china_asia",,,
+2026477801692373114,neutral_low_conf,StockNews690137,aggregator,Wed Feb 25 02:02:12 +0000 2026,Trump seeing the Justices will make some great memes #SOTUS,neutral,0.4,,,,
+2007086961492709584,neutral_low_conf,TheValueist,analyst,Fri Jan 02 13:49:56 +0000 2026,https://t.co/jbPtVrm69z,neutral,0.4,,,,
+2016891808068907466,neutral_low_conf,StockNews690137,aggregator,Thu Jan 29 15:10:53 +0000 2026,I can confidently say $VERI is one of the most mis priced small cap stocks right now,neutral,0.4,,,,
+1992815650801328130,neutral_low_conf,zephyr_z9,analyst,Mon Nov 24 04:40:50 +0000 2025,Mobvista (China's Applovin) has performed really well,neutral,0.4,"china_asia,software",,,
+2023899938418020541,neutral_low_conf,stevehou,analyst,Tue Feb 17 23:18:42 +0000 2026,Happy Chinese New Year! 🧧 https://t.co/0M9vRYTYzk,neutral,0.4,china_asia,,,
+2009398859865465010,neutral_low_conf,moninvestor,analyst,Thu Jan 08 22:56:35 +0000 2026,"$AXTI revises down Q4 revenue estimate, shares down.
+
+-28.08% After Hours.
+
+This is a reminder that no stock moves in a straight line.
+
++989.87% in the past 6 months. https://t.co/xXgVQLp0mt",neutral,0.4,earnings,,,
+2030965399894774101,neutral_low_conf,StockNews690137,aggregator,Mon Mar 09 11:14:19 +0000 2026,RT @StockSavvyShay: G7 officials will discuss a coordinated emergency oil release Monday with some proposing a 300–400M barrel release thro…,neutral,0.4,energy,,,
+1998108741359849785,neutral_low_conf,TheValueist,analyst,Mon Dec 08 19:13:41 +0000 2025,$LITE $COHR $AVGO,neutral,0.4,semis,,,
+2024523870347383100,neutral_low_conf,zephyr_z9,analyst,Thu Feb 19 16:37:59 +0000 2026,Now that's a big increase,neutral,0.4,,,,
+1993887944936153543,neutral_low_conf,StockNews690137,aggregator,Thu Nov 27 03:41:45 +0000 2025,RT @DeItaone: *US STOPS PROCESSING IMMIGRATION REQUESTS FROM AFGHAN NATIONALS,neutral,0.4,,,,
+2009485788975911300,neutral_low_conf,stevehou,analyst,Fri Jan 09 04:42:01 +0000 2026,"RT @FredaDuan: $AAPL is the last name in the Mega 7 to truly “show its cards” on AI. 
+
+Hardware
+- Rumored foldable iPhone launch (Sept 2026…",neutral,0.4,consumer,,,
+2019535951236837573,neutral_low_conf,StockNews690137,aggregator,Thu Feb 05 22:17:46 +0000 2026,RT @t1alpha: Our Equity CTA model was triggered today. Largest single-day sell signal since March of last year.,neutral,0.4,,,,
+2025979603387584666,neutral_low_conf,stevehou,analyst,Mon Feb 23 17:02:32 +0000 2026,"Market is acting this way bc of “Knightian uncertainty”. When it’s a brand new large shock like this, anything is in theory possible. There’s no good empirical data to go by either. People start making all sorts of crazy extrapolations. 
+
+Moments like this good theory, modeling,",neutral,0.4,,,,
+2020225423158964502,neutral_low_conf,zephyr_z9,analyst,Sat Feb 07 19:57:29 +0000 2026,"2.5x speedup and 6x price increase
+Small batch size
+Total throughput of the system takes a giant hit on increasing tokens/user/sec",neutral,0.2,,,,
+2013739910323138838,neutral_low_conf,stevehou,analyst,Tue Jan 20 22:26:22 +0000 2026,"RT @HighyieldHarry: I’ll take the 75%
+https://t.co/lT9Yiv4v4p",neutral,0.4,fixed_income,,,
+2010527570081784260,neutral_low_conf,StockNews690137,aggregator,Mon Jan 12 01:41:41 +0000 2026,"RT @TMTMoats: Masa Son went to Omaha to pitch the world’s greatest disruptor story to the world’s greatest investor.
+
+Buffett’s response? ""…",neutral,0.4,,,,
+1992976463079817463,neutral_low_conf,packyM,analyst,Mon Nov 24 15:19:51 +0000 2025,"RT @uninsightful: In my time @usv, I have never seen us come close to getting to a yes + agreed upon deal faster than when Forrest pitched…",neutral,0.4,,,,
+1991680397344928088,neutral_low_conf,StockNews690137,aggregator,Fri Nov 21 01:29:45 +0000 2025,RT @gammalab_tweets: If you have not subscribed to our newsletter: CTA supply will pick up significantly if we move only slightly lower.,neutral,0.4,options,,,
+2025947244231635391,neutral_low_conf,zephyr_z9,analyst,Mon Feb 23 14:53:57 +0000 2026,"""if Siemens + co prioritised putting their turbines in EU data centres, a €50bn hit to US tech firms""
+
+it seems like ""Dezernat Zukunft"" doesn't understand Siemens supply chain",neutral,0.4,supply_chain,,,
+2025902768142041320,neutral_low_conf,stevehou,analyst,Mon Feb 23 11:57:14 +0000 2026,"“-June 2028
+- The SPX is at 8,000, Nasdaq just shy of 30,00”
+
+What bear porn is this? 😭",neutral,0.4,,,,
+2030732944310993206,neutral_low_conf,StockNews690137,aggregator,Sun Mar 08 19:50:37 +0000 2026,RT @ChristineNiles1: 3x Trump voter here. I was thrilled when he won. Admired his courage in the face of near assassination. Believed him w…,neutral,0.4,,,,
+2010039796144713781,neutral_low_conf,zephyr_z9,analyst,Sat Jan 10 17:23:26 +0000 2026,"4GB of SRAM costs $700 on TSMC N2, so $175 per GB
+HBM3E costs $15 per GB",neutral,0.4,"china_asia,semis",,,
+1999570352209342625,neutral_low_conf,stevehou,analyst,Fri Dec 12 20:01:36 +0000 2025,RT @TheStalwart: It's time for our annual call-in show. Send me and @tracyalloway a voicemail https://t.co/lWNmPojcX3,neutral,0.4,,,,
+2007764634003177562,neutral_low_conf,zephyr_z9,analyst,Sun Jan 04 10:42:45 +0000 2026,Is that Wang Xingxing (Founder &amp; CEO) putting his face on the line???,neutral,0.4,,,,
+2011189016759320991,neutral_low_conf,StockNews690137,aggregator,Tue Jan 13 21:30:02 +0000 2026,"RT @matthew_sigel: NARRATIVE VIOLATION --&gt;
+
+""There's a reason Electricity prices have been rising, and it's not Data Centers."" 
+
+Reminder:…",neutral,0.4,"ai_infra,energy",,,
+2020271161041686860,neutral_low_conf,packyM,analyst,Sat Feb 07 22:59:14 +0000 2026,"RT @ShaneMac: Testing something…
+
+Text my number + 1 615 437-6139
+
+I have an agent trying to protect me from spam… you have to convince it…",neutral,0.4,,,,
+2027839782240297132,neutral_low_conf,StockNews690137,aggregator,Sat Feb 28 20:14:14 +0000 2026,BTC recovered all losses and now up 1%,neutral,0.4,crypto,,,
+1994251451770507489,neutral_low_conf,citrini,analyst,Fri Nov 28 03:46:12 +0000 2025,"Taiwan is a merchant state, and it’s interesting to draw the historical comparison to medieval Venice - perhaps the most successful merchant state in history. A little post-turkey history lesson:
+
+For about 300 years (from 1300 to 1600), Venice (more specifically Murano) had an https://t.co/ywlEiNv6e6",neutral,0.4,"china_asia,semis",,,
+2005452545142222917,neutral_low_conf,StockNews690137,aggregator,Mon Dec 29 01:35:20 +0000 2025,"RT @0hour1: Listen to this shit 💩 
+
+Yah we ready to deport these clowns ourselves.
+
+ https://t.co/0uFR3Un2bW",neutral,0.4,,,,
+1994629834010759412,neutral_low_conf,jukan05,analyst,Sat Nov 29 04:49:45 +0000 2025,"RT @fi56622380: @jukan05 agree
+
+with Meta 72B capex this year and 110B capex next year, 6 yr 10B TPU is nothing
+
+TPU on average 1.6B/yr, ou…",neutral,0.4,,,,
+2031188288359268547,neutral_low_conf,StockNews690137,aggregator,Tue Mar 10 02:00:00 +0000 2026,oil curve is in backwardation: https://t.co/Yd6BRAVdlo,neutral,0.4,"energy,fixed_income",,,
+2032192344229872081,neutral_low_conf,StockNews690137,aggregator,Thu Mar 12 20:29:45 +0000 2026,"RT @Ozard_OfWiz: its never about ONE chart, or ONE indicator, I mean ever... but there are certainly those whom I NEED to be on board befor…",neutral,0.4,,,,
+2010788415755993523,neutral_low_conf,StockNews690137,aggregator,Mon Jan 12 18:58:11 +0000 2026,RT @ahern_brendan: Highest volume day ever in mainland China stock market. https://t.co/gmAwCQMgUo,neutral,0.4,china_asia,,,
+2014721070763540898,neutral_low_conf,TradexWhisperer,aggregator,Fri Jan 23 15:25:09 +0000 2026,"$MU is Breakthrough Investing
+
+$408.3+ All Time High
+
+$500 Incoming https://t.co/wyZePxQzjp",neutral,0.4,,,,
+2027900538864439787,neutral_low_conf,citrini,analyst,Sun Mar 01 00:15:39 +0000 2026,"RT @TheStalwart: NEW ODD LOTS:
+
+@tracyalloway and I talk to @Citrini7 about a certain Substack post you may have come across https://t.co/5…",neutral,0.4,,,,
+2035550217034940641,neutral_low_conf,stevehou,analyst,Sun Mar 22 02:52:45 +0000 2026,"RT @China_Fact: Half of China's auto industry just showed up to one event of Lei Jun's #xiaomi
+Wang Chuanfu (#BYD), Li Xiang (#LiAuto), He…",neutral,0.4,"autos,china_asia",,,
+1998431454335062445,neutral_low_conf,StockNews690137,aggregator,Tue Dec 09 16:36:02 +0000 2025,"RT @sirshibaninja: @BrianRoemmele This embodies the concept of Ikigai - finding purpose and meaning in daily life, even in the most mundane…",neutral,0.4,semis,,,
+2012149398307021203,neutral_low_conf,StockNews690137,aggregator,Fri Jan 16 13:06:15 +0000 2026,"Good Morning, $SLV #Silver Bulls.",neutral,0.4,,,,
+2014522374100492693,neutral_low_conf,TheValueist,analyst,Fri Jan 23 02:15:36 +0000 2026,"$INTC PRIMARY DRIVERS DISCLOSED ON THE CALL
+
+The earnings call framed the supply constraint as a multi-factor bottleneck spanning Intel’s internal manufacturing output, the timing lag of wafer-start mix decisions, and broader ecosystem component tightness. Management",neutral,0.4,"earnings,macro,semis,supply_chain",,,
+2026309261458833774,neutral_low_conf,TheValueist,analyst,Tue Feb 24 14:52:29 +0000 2026,$KEYS going apeshit on this print. https://t.co/ACwRRpxE6U,neutral,0.4,,,,
+2001401370214277368,neutral_low_conf,zephyr_z9,analyst,Wed Dec 17 21:17:25 +0000 2025,"Well, it was over 15 years
+And it was a national effort (lots of labs and universities were involved)",neutral,0.4,,,,
+2001285488934531176,neutral_low_conf,StockNews690137,aggregator,Wed Dec 17 13:36:57 +0000 2025,*** VIX EXP TODAY!,neutral,0.4,options,,,
+2035461870665019806,neutral_low_conf,packyM,analyst,Sat Mar 21 21:01:41 +0000 2026,"the legend @nikunj made an interactive visual guide to the world models essay.
+
+https://t.co/1pN4uBIq1z https://t.co/Dz1Ve6wj6C",neutral,0.4,,,,
+2036994374760861822,neutral_low_conf,StockNews690137,aggregator,Thu Mar 26 02:31:19 +0000 2026,"RT @StockNews690137: @JasonBassler1 I bet all those displaced citizens will somehow end up in the U.S. or EU, and not Israel",neutral,0.4,geopolitics,,,
+2018003694462087318,neutral_low_conf,StockNews690137,aggregator,Sun Feb 01 16:49:08 +0000 2026,Anyone believing this is genuinely retarded,neutral,0.4,,,,
+2012402406362054822,neutral_low_conf,zephyr_z9,analyst,Sat Jan 17 05:51:36 +0000 2026,"Bruh
+They are serious",neutral,0.2,,,,
+2015413407164563836,neutral_low_conf,jukan05,analyst,Sun Jan 25 13:16:15 +0000 2026,"This is truly an excellent report. I was so absorbed in reading it that I didn’t even notice an hour had passed.
+
+What surprised me most was that JPM views Kioxia as having a larger eSSD exposure than SanDisk and even named Kioxia as its top pick. I had assumed SanDisk’s eSSD https://t.co/reiDnvRjcb",neutral,0.4,fixed_income,,,
+2033304591433925000,neutral_low_conf,StockNews690137,aggregator,Sun Mar 15 22:09:26 +0000 2026,"RT @TradingThomas3: Futures open, Flat. https://t.co/62fiKqAPYa",neutral,0.4,,,,
+2033195932221587533,neutral_high_conf,StockNews690137,aggregator,Sun Mar 15 14:57:39 +0000 2026,"RT @Currentreport1: BREAKING:
+
+A Yemeni Houthi representative warns that measures may be taken to block the Bab el‑Mandeb Strait for US- an…",neutral,0.5,fixed_income,,,
+2019400764460875989,neutral_high_conf,stevehou,analyst,Thu Feb 05 13:20:35 +0000 2026,The biggest challenge with the Challenger jobs report for me is that I’ve never understood why people watch this metric. It doesn’t corroborate well with other more comprehensive metrics as Ernie says and it’s not a leading indicator either.,neutral,0.5,"fixed_income,macro",,,
+2023884497960526226,neutral_high_conf,TheValueist,analyst,Tue Feb 17 22:17:20 +0000 2026,"$SNDK $WDC Sandisk Announces Launch of Secondary Offering of Common Stock
+Business Wire
+MILPITAS, Calif. -- February 17, 2026
+Sandisk Corporation (Nasdaq: SNDK) (the “Company” or “Sandisk”) announced today the launch of a secondary public offering (the “Offering”) of",neutral,0.5,,,,
+2017259056726167740,neutral_high_conf,TradexWhisperer,aggregator,Fri Jan 30 15:30:12 +0000 2026,"RT @TradexWhisperer: $MU bears already screaming “oversupply” just bc Micron announced leading-edge fab expansions Idaho, NY &amp; Singapore
+
+T…",neutral,0.5,"macro,semis",,,
+2021248128842621178,neutral_high_conf,zephyr_z9,analyst,Tue Feb 10 15:41:21 +0000 2026,"RT @Dorialexander: ""CEO of Slack (…) leaves for OpenAI"". All according to plan.",neutral,0.5,ai_infra,,,
+2014438012176781528,neutral_high_conf,TheValueist,analyst,Thu Jan 22 20:40:23 +0000 2026,"I've never seen the COMP function on bbg ref out before. It says +lge% on the SNDK line for annual equivalent.
+
+$SNDK $MU https://t.co/tJZVawkmRI",neutral,0.5,,,,
+2036114411866177841,neutral_high_conf,StockNews690137,aggregator,Mon Mar 23 16:14:39 +0000 2026,"RT @yashar: BREAKING 
+
+The Speaker of Iran’s Parliament — who some claim has been negotiating with the U.S. — says no negotiations have tak…",neutral,0.5,geopolitics,,,
+2013572586836296163,neutral_high_conf,TheValueist,analyst,Tue Jan 20 11:21:29 +0000 2026,"$COHR Coherent Expands Thermal Management Portfolio with High-Performance Bondable Diamond Solutions
+SAXONBURG, Pa., Jan. 19, 2026 (GLOBE NEWSWIRE) -- Coherent Corp. (NYSE: COHR), a global leader in photonics, today announced the launch of its state-of-the-art Bondable Diamond",neutral,0.5,"fixed_income,semis",,,
+2008582154666803599,neutral_high_conf,StockNews690137,aggregator,Tue Jan 06 16:51:17 +0000 2026,RT @unusual_whales: BREAKING: Hilton cancels the franchise license of a Minnesota hotel for refusing service to ICE agents.,neutral,0.5,,,,
+2013279789289705879,neutral_high_conf,packyM,analyst,Mon Jan 19 15:58:01 +0000 2026,"I currently have Claude: 
+
+ - building me a game (with replit) 
+ - doing research for two essays
+ - brainstorming and writing a partnership proposal
+ - while my team is productizing something we built with claude
+
+I was late to getting hyped on LLMs but this is really fun.",neutral,0.5,ai_infra,,,
+1998806102499336619,neutral_high_conf,TheValueist,analyst,Wed Dec 10 17:24:45 +0000 2025,5 hours to go folks! Drop your favorite charity in the thread below! The drawing will take place at 5:30 pm EDT today with the winner announced then.,neutral,0.5,,,,
+2037253647818506438,neutral_high_conf,StockNews690137,aggregator,Thu Mar 26 19:41:34 +0000 2026,"RT @MarketNews_Feed: BRENT CRUDE FUTURES SETTLE AT $108.01/BBL, UP $5.79, 5.66% ...",neutral,0.5,energy,,,
+2030737654866686257,neutral_high_conf,StockNews690137,aggregator,Sun Mar 08 20:09:20 +0000 2026,"RT @DeItaone: SEVENTH U.S. SERVICEMEMBER KILLED IN ACTION DURING OPERATIONS AGAINST IRAN, U.S. MILITARY SAYS",neutral,0.5,geopolitics,,,
+2031455053366641148,neutral_high_conf,TheValueist,analyst,Tue Mar 10 19:40:01 +0000 2026,"RT @TheValueist: $ORCL Oracle Corporation (ORCL) Q3 FY2026 Earnings Preview
+
+https://t.co/4KffOOrdOL
+
+Oracle reports Q3 FY2026 tomorrow aft…",neutral,0.5,"earnings,fixed_income",,,
+2019166256595599769,neutral_high_conf,TheValueist,analyst,Wed Feb 04 21:48:44 +0000 2026,"$SITM SiTime reports Q4 EPS $1.53, consensus $1.21
+Reports Q4 revenue $113.29M, consensus $101.9M. ""Driven by AI, Q4 2025 was the seventh consecutive quarter of over 100% year-over-year growth for our Communications, Enterprise and Datacenter business,"" said Rajesh Vashist,",neutral,0.5,"ai_infra,earnings,fixed_income",,,
+2009705453731885412,neutral_high_conf,packyM,analyst,Fri Jan 09 19:14:53 +0000 2026,"RT @liangsays: we are sharing some behind-the-scenes on how the @a16z new media team operates
+
+across owned channels (x, youtube, instagram…",neutral,0.5,,,,
+1999196920548589670,neutral_high_conf,crux_capital_,analyst,Thu Dec 11 19:17:43 +0000 2025,"🚨 NEW Position Alert! 
+$VRT $ETN $TE $VST $OKLO $CEG
+
+I took shares and options in one of these companies mentioned in this post today.
+
+It sits right in the center of the AI-power bottleneck and the setup was too compelling.
+
+Name drop + full breakdown later today.",neutral,0.5,"energy,options,supply_chain",,,
+2031787302046089348,neutral_high_conf,stevehou,analyst,Wed Mar 11 17:40:16 +0000 2026,"RT @arakharazian: I've seen enough. Anthropic is the new default for businesses.
+
+Says latest Ramp AI Index. https://t.co/E85qfcby5u",neutral,0.5,"ai_infra,supply_chain",,,
+2001845268338340036,neutral_high_conf,StockNews690137,aggregator,Fri Dec 19 02:41:19 +0000 2025,"RT @mikerreports: 🚨🚨BREAKING: Police identified the Brown University suspect as Claudio Manuel Neves-Valente, 48. https://t.co/o4qxaYYZew",neutral,0.5,fixed_income,,,
+2002470006962205053,neutral_high_conf,stevehou,analyst,Sat Dec 20 20:03:48 +0000 2025,Guide to survive holiday party small talks according to @grok https://t.co/JwTU5vQ4gq,neutral,0.5,"ai_infra,consumer",,,
+2036304579734938063,neutral_high_conf,jukan05,analyst,Tue Mar 24 04:50:19 +0000 2026,"SK hynix begins selecting underwriters for potential U.S. ADR issuance
+
+▶️ Key points
+
+• SK hynix has distributed RFPs to major global investment banks as it moves forward with preparations for a potential U.S. ADR listing.
+
+• The expected deal size is estimated at KRW 10",neutral,0.6,semis,,,
+2029617310898549219,neutral_high_conf,StockNews690137,aggregator,Thu Mar 05 17:57:30 +0000 2026,"RT @unusual_whales: BREAKING: U.S. Central Command is now saying internally that this war against Iran is likely to last through September,…",neutral,0.5,geopolitics,,,
+2036673375503049100,neutral_high_conf,jukan05,analyst,Wed Mar 25 05:15:46 +0000 2026,"According to Nikkei’s report, Alibaba’s RISC-V Server CPU is manufactured on TSMC’s 5nm process.
+
+https://t.co/kvjU2Dl7K4",neutral,0.5,"china_asia,fixed_income,semis",,,
+2003093167776641299,neutral_high_conf,TheValueist,analyst,Mon Dec 22 13:20:01 +0000 2025,"$NVDA *NVIDIA EXPECTED TO SHIP 40,000 TO 80,000 H200 AI CHIPS: RTRS
+
+(Bloomberg) -- Nvidia has told Chinese clients it aims to ship its second-most powerful AI chips to China by mid-February, Reuters reports, citing people familiar with the matter.
+Nvidia plans to fulfil initial",neutral,0.5,"ai_infra,china_asia,energy,fixed_income,semis",,,
+2035153611781464338,neutral_high_conf,StockNews690137,aggregator,Sat Mar 21 00:36:47 +0000 2026,RT @GringoReports: @sentdefender So first TACO says he’s backing out of Iran soon. Then they lift sanctions on Iranian oil? What else can y…,neutral,0.5,"energy,fixed_income,geopolitics",,,
+1995890245821239598,neutral_high_conf,TheValueist,analyst,Tue Dec 02 16:18:11 +0000 2025,"$NVDA Kress at UBS conference 12/2/25
+
+The transcript reinforces that NVIDIA is positioning the current AI cycle as a multi-year infrastructure transition rather than a short-lived bubble. Management frames 2–3 overlapping transitions: the migration of data centers from",neutral,0.55,"ai_infra,semis",,,
+1996961206481903663,neutral_high_conf,TheValueist,analyst,Fri Dec 05 15:13:48 +0000 2025,"$LSCC nice pop +6.5% today. 
+
+Lattice Semiconductor announced that its board of directors authorized the company to repurchase up to $250M of its outstanding common stock. https://t.co/3ee1C6eDYf",neutral,0.5,semis,,,
+2014021711184769501,neutral_high_conf,stevehou,analyst,Wed Jan 21 17:06:09 +0000 2026,"Everyone looking at silver at $100 as the psychological get-out level makes me think that we either peter out here or blow way past 100 to something like 120 or even 150 as retail investors come chasing. Rationally, I think silver's run is absurd now but my gut says the latter.",neutral,0.5,consumer,,,
+1994352284264792143,neutral_high_conf,TheValueist,analyst,Fri Nov 28 10:26:52 +0000 2025,"$DLR $EQIX $NVDA (Bloomberg) -- Digital Realty Trust Inc. and a consortium involving Equinix Inc. are among bidders entering into the next round of bidding for atNorth Holding AB, a pan-Nordic data center operator owned by Partners Group, according to people with knowledge of the",neutral,0.5,"ai_infra,semis",,,
+2031459368957567254,neutral_high_conf,TradexWhisperer,aggregator,Tue Mar 10 19:57:10 +0000 2026,"Read correctly folks: ""If Iran has put out any mines ... and we have no reports of them doing so."" https://t.co/TD8Myoo5Gp",neutral,0.5,"fixed_income,geopolitics",,,
+1991533579730579957,bullish_high_conf,moninvestor,analyst,Thu Nov 20 15:46:20 +0000 2025,"Market so far:
+$WULF +18.07%
+$IREN +16.76%
+$CIFR +16.11%
+$CRWV +7.16%
+$NBIS +5.50%
+
+Incredible. 🤯
+I hope you all bought the dip. 💚 https://t.co/wxYRS28six",bullish,0.73,"ai_infra,semis",,,
+1997010247123104023,bullish_high_conf,TheValueist,analyst,Fri Dec 05 18:28:40 +0000 2025,"I am bullish on $SKH and if you are willing/able to hold +12 months, you will make money from here. I am more bullish on NAND vs. DRAM structurally, as summarized in the post below. $SNDK $MU
+
+https://t.co/05ZSLa1BLl https://t.co/c1yLQJ4QfK",bullish,0.73,semis,,,
+1992984440960921604,bullish_high_conf,aleabitoreddit,analyst,Mon Nov 24 15:51:33 +0000 2025,"Nebius [ $NBIS ] is the most undervalued growth company right now. 
+
+And it has the potential to become the next $GOOGL at a $21B market cap. There's one simple reason:
+
+It's portfolio companies are mindblowing.
+
+The most incredible example on this concept is the company $FTX. https://t.co/PSlKgjjP8D",bullish,0.73,"semis,software",,,
+2023600495353622546,bullish_high_conf,aleabitoreddit,analyst,Tue Feb 17 03:28:49 +0000 2026,"If you're bullish on DeepSeek LLMs with Engram (v4), going long on CXL seems like a idea. 
+ 
+- $ALAB (Leo)
+- $AVGO
+- $MRVL are your big three in the US.
+
+Especially Astera.
+
+If it becomes a new architectural paradigm, companies like Astera maybe would sell millions of net-new CXL https://t.co/TkO81n5Vyr",bullish,0.73,"ai_infra,china_asia,semis",,,
+2017830797454319951,bullish_high_conf,TradexWhisperer,aggregator,Sun Feb 01 05:22:06 +0000 2026,"$MU Wild 🤯
+
+""RAM is the new gold – why Costco is pulling memory from display PCs to halt a shoplifting surge""
+
+""In recent times, an office was broken into just to steal the DDR5 RAM, and online buyers of memory are facing scams, too"" https://t.co/xv7FFeiJrr",bullish,0.73,semis,,,
+2036512077960061176,bullish_high_conf,aleabitoreddit,analyst,Tue Mar 24 18:34:50 +0000 2026,"I’m genuinely impressed there’s people out there holding $IREN.
+
+Imagine getting close to half the market cap…
+
+~$6B eventually diluted, sold into the open market against every stock rally… 
+
+then still being bullish?
+
+If you’re avoiding $SNDK or $AAOI for 100-200%+ YTD. https://t.co/HsVL7blexF",bullish,0.88,ai_infra,,,
+2037524013069586555,bullish_high_conf,StockNews690137,aggregator,Fri Mar 27 13:35:54 +0000 2026,starting a position in $HOOD at these levels,bullish,0.75,unclassified,,,
+2016257210846785564,bullish_high_conf,moninvestor,analyst,Tue Jan 27 21:09:13 +0000 2026,"What an incredible day. 🤯
+- $IREN hit $60. Ended the day at $59.99.
+- $CIFR +13.55% $NBIS +7.01% &amp; $CRWV +10.71%.
+- Not bad across the AI data center stocks.
+- $NUAI +19.87%.
+- I bought a new stock today. +44% 💚
+
+Portfolio +10.50%.
+I barely got any work done today. 😅 https://t.co/BCkCB7GUmM",bullish,0.73,"ai_infra,semis",,,
+2011732705063682155,bullish_high_conf,aleabitoreddit,analyst,Thu Jan 15 09:30:27 +0000 2026,"$LPTH is now up 25%.
+
+Lightpath genuinely incredible and I suggest people read into this company.
+
+Markets look at $KRKNF for single source Andruil exposure but Lightpath supplies to most major defense contractors from Andruil to Lockheed at 1/3rd the MC.
+
+TAM is huge. 
+
+-&gt; Own https://t.co/LURNZvJhaJ",bullish,0.73,defense,,,
+2010660493048828065,bullish_high_conf,TheValueist,analyst,Mon Jan 12 10:29:52 +0000 2026,"$BESI (Bloomberg) -- (Updates with share—price moves and analyst comments.)
+BE Semiconductor shares rally as much as 8.2% after the chip equipment company reported preliminary orders of about €250m, beating analyst estimates amid a rapid rollout in AI data centers.
+•Analysts",bullish,0.73,"ai_infra,earnings,fixed_income,semis",,,
+2036441158881100262,bullish_high_conf,TheValueist,analyst,Tue Mar 24 13:53:02 +0000 2026,"$FN EXECUTIVE OVERVIEW
+
+The 2 OFC 2026 Fabrinet sessions materially strengthen the view that the company’s current acceleration is being driven by multiple live programs rather than by a single cyclical optical spike. Official Q2 FY26 results already showed revenue of $1,132.9M,",bullish,0.73,semis,,,
+2037365895064854890,bullish_high_conf,TradexWhisperer,aggregator,Fri Mar 27 03:07:36 +0000 2026,"$MU $SNDK Morgan Stanley Research Response on Google's ""TurboQuant"" Memory Optimization 
+
+""There’s just no indication that demand for memory or storage is going down, universally across our contacts.""
+
+""Our take, after talking to industry folks on this today, is that this is an https://t.co/GAjdUlQSTD",bullish,0.75,"ai_infra,semis",,,
+2002392267311739320,bullish_high_conf,aleabitoreddit,analyst,Sat Dec 20 14:54:53 +0000 2025,"I’ve added 2 new stocks to my extreme growth high conviction basket in my personal portfolio. 
+
+I’ve never been wrong before about high conviction stocks on longer timeframes (eg. $HOOD $18 -&gt; $100+)
+
+My 5 high conviction multi-bagger stocks for 2026 are now:
+
+$NBIS -  AI Compute",bullish,0.73,"ai_infra,semis",,,
+2018497163991658680,bullish_high_conf,crux_capital_,analyst,Tue Feb 03 01:30:00 +0000 2026,"🚨 $LITE reports earnings tomorrow 🚨
+
+This is a pulse check on the AI optics boom and will move the sector 
+
+Here are 5 things I’m watching, and what each would signal:
+
+1 - Are their AI/data-center optics sales still accelerating?
+
+If yes: demand is still real across datacenter",bullish,0.73,"ai_infra,earnings,fixed_income,semis",,,
+2026171305956131188,bullish_high_conf,TradexWhisperer,aggregator,Tue Feb 24 05:44:18 +0000 2026,"$TSM Quarterly Revenue. Last 10 years.
+
+Q1 is historically the weakest quarter (revenue dip), yet they guided to all-time high revenue. Last occurrence sparked a multi-year boom.  
+
+With the onset of AI, this could turn into multi-decade boom, boom and BOOM! https://t.co/y6jJH78XLn",bullish,0.73,earnings,,,
+2037171527838281881,bullish_high_conf,StockNews690137,aggregator,Thu Mar 26 14:15:15 +0000 2026,I’m long $VERI shares:,bullish,0.7,unclassified,,,
+1999575509462843833,bullish_high_conf,aleabitoreddit,analyst,Fri Dec 12 20:22:06 +0000 2025,"Broadcom [ $AVGO ] earnings results and its effect on the AI sector like $LITE and $NBIS:
+
+Broadcom's ER was ""double beat"" with $18.02B revenue (+28% Y/Y) and $1.95 EPS, beating consensus.
+
+But AVGO dropped -11.64% and brought down the AI sector. 
+
+Is this a buying opportunity? https://t.co/UPTcRXzKaw",bullish,0.9,"earnings,semis",,,
+1991282205499253168,bullish_high_conf,TheValueist,analyst,Wed Nov 19 23:07:28 +0000 2025,"$NVDA Rubin CPX is a specialized GPU within NVIDIA’s upcoming Vera Rubin platform, designed explicitly as a context‑phase accelerator for large language model inference and long‑context multimodal workloads. It departs from NVIDIA’s traditional “one big general‑purpose GPU”",bullish,0.73,"ai_infra,semis",,,
+2020702873458463137,bullish_high_conf,aleabitoreddit,analyst,Mon Feb 09 03:34:42 +0000 2026,"I'm long $RDDT at $139.
+
+Reddit presents an incredible opportunity after the -44.9% drop last month.
+
+Blowout Q4 earnings, but likely short-term option chain + liquidity influencing price. 
+
+Results TLDR: 
+
+Q4 Revenue: $726M (70% Y/Y growth)
+Net Income: $252M
+Cash: ~$2.5 Billion, https://t.co/ie2VU0nRb5",bullish,0.9,"earnings,options",,,
+2008154179944989134,bullish_high_conf,moninvestor,analyst,Mon Jan 05 12:30:40 +0000 2026,"$NKE insiders are buying after years of underperformance.
+
+- Nike CEO Elliott Hill buys 16,400 shares, ~$1M.
+- Director Tim Cook buys 50,000 shares, ~$2.9M.
+- Director Swan buys 8,700 shares, ~$500K.
+- Director Knudstorp Vig buys 16,000 shares, ~$1M.
+
+The stock is down 12% over https://t.co/ViIpXzBjn3",bullish,0.73,,,,
+1991897632244138162,bullish_high_conf,moninvestor,analyst,Fri Nov 21 15:52:57 +0000 2025,"The market’s melting down right now, but AI spending is still hitting new highs. Nothing about the long-term story has changed.
+
+If your highest-conviction name is selling off, that’s usually when you want to be building your position. Companies with real revenue growth, solid",bullish,0.7,"ai_infra,consumer,earnings",,,
+1991461392163963070,bullish_high_conf,moninvestor,analyst,Thu Nov 20 10:59:30 +0000 2025,"$IREN, $CIFR, and $HIMS are literally no-brainers at the current prices.
+
+- IREN is down 40% from its all-time high.
+- CIFR is down 40% from its all-time high.
+- HIMS is down 47% from its all-time high. 
+
+All three are down significantly from their all-time highs, but the",bullish,0.73,ai_infra,,,
+1991260099923313032,bullish_high_conf,TheValueist,analyst,Wed Nov 19 21:39:38 +0000 2025,"$NVDA NVIDIA reported Q3 FY26 revenue of $57.006 billion, non-GAAP EPS of $1.30, and non-GAAP gross margin of 73.6%. Results exceeded pre-release consensus for revenue of $54.9–$55.4 billion and EPS of $1.25–$1.26, implying a revenue beat of roughly 3.8% versus an LSEG/Reuters",bullish,0.73,"earnings,fixed_income,semis",,,
+2006229046905176209,bullish_high_conf,TradexWhisperer,aggregator,Wed Dec 31 05:00:53 +0000 2025,"🟦 $MELI Double Bottom, Decent Basing. Middle BB Breakout Next? 
+
+250+ Daily BLUE Candle Alerts. Free Trial:
+https://t.co/ZQDP5HCFyq https://t.co/iJRC6k46MT",bullish,0.73,,,,
+2021333803520884805,bullish_high_conf,TradexWhisperer,aggregator,Tue Feb 10 21:21:47 +0000 2026,"$MU Is this a pattern?
+
+HBM3 → HBM3E = massive margin &amp; performance step-up.
+
+HBM4 = appetizer? Micron's Custom ASIC HBM4E should deliver the real leap, superior bandwidth &amp; efficiency, stronger customer adoption, and significantly higher gross margins. https://t.co/GxtSy8XZZF",bullish,0.73,"earnings,options,semis",,,
+1995644085563261034,bullish_high_conf,aleabitoreddit,analyst,Tue Dec 02 00:00:01 +0000 2025,"Upgrading $SMCI to EXTREMELY STRONG BUY at ~$33 (≈$19B MC).
+
+• FY’26 raised to $36B+ revenue (≈60%+ YoY from $22B).
+
+• AI DC build-out (e.g. $NBIS, $IREN, $DGXX) keeps GPU server demand maxed.
+
+This isn't a $CRDO 272% Y/Y ER story but it's mispriced value. 
+
+Here's why:
+
+SMCI https://t.co/Y9arzhjGYs",bullish,0.73,"ai_infra,semis",,,
+2014208846538183111,bullish_high_conf,TradexWhisperer,aggregator,Thu Jan 22 05:29:45 +0000 2026,"$MU 🔥
+
+""It's not just about the shortage of memory. It is also the value of memory. AI is now everywhere. Memory is a key enabler of AI""
+
+""Just like your brain. You need more and faster memory. That's what is exactly happening in AI accelerators""
+
+-CEO Sanjay on CNBC from Davos https://t.co/AZpd9L5An6",bullish,0.73,"ai_infra,semis,supply_chain",,,
+2005821690719125504,bullish_high_conf,moninvestor,analyst,Tue Dec 30 02:02:12 +0000 2025,"If you bought $RKLB and $ASTS just under two years ago, there’s a strong possibility you could see a 100X return within the next two years. https://t.co/9CI3lgHtL2",bullish,0.73,software,,,
+1997030230343483509,bullish_high_conf,TheValueist,analyst,Fri Dec 05 19:48:04 +0000 2025,"$SNDK $WDC $LITE and $COHR are compelling long ideas here because they are effectively platform‑agnostic picks-and-shovels on the AI datacenter build‑out. Whether the incremental capex goes to NVIDIA GPUs, AMD GPUs, Google TPUs, Amazon Trainium, or any other accelerator roadmap,",bullish,0.73,"ai_infra,semis",,,
+2030288379179614287,bullish_high_conf,aleabitoreddit,analyst,Sat Mar 07 14:24:05 +0000 2026,"$RVI is now live and is down 16% on market open.
+
+Sorry to say, but if you’re buying companies like Stripe @ $159B valuations to cash out employees and executives.
+
+While buying Revolt @ $75B, after freshly jacked up valuations.
+
+All while fintechs in public markets from Ayden to https://t.co/V1BA5WiDTN",bullish,0.9,,,,
+2037078978696028364,bearish_high_conf,aleabitoreddit,analyst,Thu Mar 26 08:07:30 +0000 2026,"$SIVE at ~$400m MC is a name I genuinely believe...
+
+Institutions missed as the upstream laser chokepoint for hyperscalers.
+
+When you look at $TSEM following my thesis, the stock went up 70% to a $21B+ MC.
+
+Retail flows do not send NASDAQ stocks up $10B+.
+
+Information discovery https://t.co/EJ4jM3Ctyt",bearish,0.73,"ai_infra,consumer,earnings",,,
+2037155629878353966,bearish_high_conf,StockNews690137,aggregator,Thu Mar 26 13:12:05 +0000 2026,"RT @TedHZhang: We came into 2026 with expectations of 3 rate cuts. Now, not only might we not see 1 rate cut, but the probability of a rate…",bearish,0.7,"fixed_income,macro",,,
+2037517510673563751,bearish_high_conf,StockNews690137,aggregator,Fri Mar 27 13:10:04 +0000 2026,"took the loss on $VERI and moving on, think there will be better opportunities in this market",bearish,0.7,unclassified,,,
+2036707840342270282,bearish_high_conf,jukan05,analyst,Wed Mar 25 07:32:43 +0000 2026,"CPU shortage becomes reality… Intel and AMD raise prices again in March, up as much as 15% since the start of the year
+
+• Intel and AMD raised CPU prices again in March, bringing their cumulative price increases this year to around 10–15%. At the same time, lead times have",bearish,0.75,semis,,,
+2037577101138866329,bearish_high_conf,zephyr_z9,analyst,Fri Mar 27 17:06:51 +0000 2026,"A beautiful graph
+The extra $20k on B200s can cause a massive change in ur GM profile
+Jensen was right about ""Even free isn't cheap enough."" https://t.co/lV60p0iZS6",bearish,0.7,"ai_infra,semis",,,
+2026039707772272994,bearish_high_conf,TheValueist,analyst,Mon Feb 23 21:01:22 +0000 2026,"$KTOS (Bloomberg) -- Kratos forecast revenue for the first quarter; the guidance missed the average analyst estimate.
+FIRST QUARTER FORECAST
+Sees revenue $335 million to $345 million, estimate $346.9 million (Bloomberg Consensus)
+Sees adjusted Ebitda $25 million to $30 million,",bearish,0.73,earnings,,,
+2037269444825624651,bearish_high_conf,packyM,analyst,Thu Mar 26 20:44:20 +0000 2026,"AI writing is taking over the internet. 
+
+Every fundraising announcement, every X reply, every blog post. It's not just replacing human writing, it's overwhelming it.
+
+The problem isn't that AI writes poorly — it's that it writes plausibly. And plausible-but-empty is the most",bearish,0.75,unclassified,,,
+1993749562935087472,bearish_high_conf,StockNews690137,aggregator,Wed Nov 26 18:31:52 +0000 2025,"$VERI AI virtual event next Monday, 10% of the float is sold short, I am long the stock.
+
+During the event, Chairman and CEO Ryan Steelberg, Chief Revenue Officer Sean King, and additional senior Veritone executives will present Veritone’s vision for the AI and Data market,",bearish,0.88,options,,,
+2036674779399545279,bearish_high_conf,aleabitoreddit,analyst,Wed Mar 25 05:21:21 +0000 2026,"$SIVE has gotta be the highest upside stock I’ve seen in this market since $AXTI?
+
+No way markets missed the CW laser light source for Jabil, Marvell (Celestial via $POET), O-Net, Ayar ( $NVDA, Mediatek backed)…
+
+At a $140M valuation. ($350m now)
+
+Not only do you get the most https://t.co/fLk78gSK0h",bearish,0.73,"earnings,semis",,,
+2037328123902230814,bearish_high_conf,zephyr_z9,analyst,Fri Mar 27 00:37:31 +0000 2026,"""we're gonna be short on organic solvents for cleaning this year. We make films for smartphones here, but at this rate, the smartphones are gonna short out too""",bearish,0.75,semis,,,
+2024469677011861912,bearish_high_conf,StockNews690137,aggregator,Thu Feb 19 13:02:38 +0000 2026,"'look i know i fumbled this cycle by not selling $VERI at $8 again and i know i missed the entire metals and semiconductors and energy trade but ive been experimenting with opencla...'  
+
+'peter im getting married' https://t.co/uFS17KZ5fh",bearish,0.9,"earnings,energy,semis",,,
+2011616160668860419,bearish_high_conf,StockNews690137,aggregator,Thu Jan 15 01:47:21 +0000 2026,How I'm going to sleep tonight massively short #Silver $SLV #SI $SI #SilverCrash #SilverPrice https://t.co/p4yIwfqhlR,bearish,0.73,,,,
+1995848300696678711,bearish_high_conf,TheValueist,analyst,Tue Dec 02 13:31:30 +0000 2025,"$SNOW $DDOG $ORCL CLOUD DATA PLATFORMS &amp; DATABASES
+•Snowflake (SNOW)
+•MongoDB’s Q3 print confirms that cloud data consumption headwinds have eased and that enterprises are again expanding mission‑critical data workloads, particularly in the US and EMEA, with Atlas consumption",bearish,0.73,"earnings,energy,software",,,
+1995239607672414333,bearish_high_conf,aleabitoreddit,analyst,Sun Nov 30 21:12:46 +0000 2025,"Finally, @VitalikButerin perfectly pointed out why I’m bearish on ETH, and @fundstrat’s $BMNR.
+
+$ETH as a token is a terrible investment, especially above $4K.
+
+This is what Tom Lee, Cathie Wood’s ARK innovation, Vitalik and others didn’t understand: 
+
+There is a disconnect https://t.co/vWpvZQQlVZ",bearish,0.73,crypto,,,
+2037285110693642413,bearish_high_conf,citrini,analyst,Thu Mar 26 21:46:35 +0000 2026,"Interesting - our Trump Long/Short basket we made back in March 2024 (long names with positive exposure to a Trump presidency, short names more exposed to Dem policy) has entirely erased its post-election gain. https://t.co/oARgo0W1uU",bearish,0.7,macro,,,
+2014808195014001018,bearish_high_conf,aleabitoreddit,analyst,Fri Jan 23 21:11:21 +0000 2026,"$INTC crashes 17% and finishes the day back at $45.
+
+Short dated options are down 95%+ with leaps down 40%+.
+
+Intel is the perfect example of “Stocks don’t move in a straight line up” (unless it’s $SNDK). And it’s still up 26% in 1M.
+
+If the fundamental thesis hasn’t changed https://t.co/azeOoWnsLR",bearish,0.73,"options,semis",,,
+2021072807409713380,bearish_high_conf,aleabitoreddit,analyst,Tue Feb 10 04:04:41 +0000 2026,"I feel like Bernstein and institutions missed a lot on why Bitcoin crashed.
+
+Same with WSJ + media, which is why nobody in retail knows. 
+
+Two things:
+
+1. “Clarity Act” + part of the Genius Act is a tactical nuke on crypto by banks + Gov to strengthen the dollar. 
+
+“Safety”",bearish,0.7,"consumer,crypto,earnings",,,
+2037212648643977679,bearish_high_conf,aleabitoreddit,analyst,Thu Mar 26 16:58:39 +0000 2026,"Holy sht… $SPY index down close to -5% YTD.
+
+Pershing Square NAV down almost -20% YTD.
+
+One of the worst starts to the year for the broader market. 
+
+On the bright side? 
+
+$CVX and $LMT, Oil and War executives and companies that bring positivity and joy to the common people are https://t.co/vJQKQNh1d7",bearish,0.75,macro,,,
+1991172982840942598,bearish_high_conf,StockNews690137,aggregator,Wed Nov 19 15:53:27 +0000 2025,"argh ugly... after a 30min short cover rally, it's now getting sold...",bearish,0.85,,,,
+2037453045181891013,bearish_high_conf,zephyr_z9,analyst,Fri Mar 27 08:53:54 +0000 2026,Why did Sivers get chopped by 90% under ur tenure?? https://t.co/C2Mab2KsEw,bearish,0.7,unclassified,,,
+2012250402125754504,no_theme,packyM,analyst,Fri Jan 16 19:47:36 +0000 2026,RT @evancharles: This is an incredible pitch in essay form,bullish,0.37,,,,
+2033432030596489641,no_theme,zephyr_z9,analyst,Mon Mar 16 06:35:50 +0000 2026,"RT @mingchikuo: Nvidia LPU/LPX racks set for order-of-magnitude growth: application trends, ecosystem integration, and a new PCB cycle
+
+1.…",neutral,0.4,,,,
+1995993354161848611,no_theme,zephyr_z9,analyst,Tue Dec 02 23:07:54 +0000 2025,"Ur personal bodyguard
+Only for $25999",neutral,0.4,,,,
+2032978579303309736,no_theme,zephyr_z9,analyst,Sun Mar 15 00:33:58 +0000 2026,🧐🧐 https://t.co/xcnrzYsGzv,neutral,0.4,,,,
+2008669346525323607,no_theme,jukan05,analyst,Tue Jan 06 22:37:46 +0000 2026,GM https://t.co/F0GKHMde6v,neutral,0.4,,,,
+1992294311145189798,no_theme,StockNews690137,aggregator,Sat Nov 22 18:09:13 +0000 2025,RT @ConnorJBates_: Goldman's US Vol Panic index is a 9.6/10 https://t.co/x4iJHQOW5J,neutral,0.4,,,,
+2001668625065718194,no_theme,StockNews690137,aggregator,Thu Dec 18 14:59:24 +0000 2025,let the chase begin #SantaClausRally,bullish,0.37,,,,
+2035746650124378391,no_theme,zephyr_z9,analyst,Sun Mar 22 15:53:18 +0000 2026,Iwatami had a very small offtake agreement with Qatar,neutral,0.4,,,,
+2023024380771701058,no_theme,stevehou,analyst,Sun Feb 15 13:19:33 +0000 2026,Very thoughtful long post about position sizing. Highly recommended weekend reading! https://t.co/7KgfZaBGQQ,bullish,0.37,,,,
+2005145801795014783,no_theme,StockNews690137,aggregator,Sun Dec 28 05:16:27 +0000 2025,RT @GovTimWalz: We’re providing $316 million in direct funding to boost pay for child care providers all while building a stronger child ca…,bullish,0.37,,,,
+2036356608457142454,no_theme,zephyr_z9,analyst,Tue Mar 24 08:17:03 +0000 2026,Top tier analysis,neutral,0.4,,,,
+1995958254791172507,no_theme,moninvestor,analyst,Tue Dec 02 20:48:25 +0000 2025,"""3. Build the business downstream of the test.""
+
+That's where $HIMS comes in. 🧐
+
+""For years, the company has grown by helping people who are already aware of their problems, such as hair loss, ED, skin issues and weight management, drawing millions of customers to the platform.",neutral,0.4,,,,
+2007605666098315323,no_theme,StockNews690137,aggregator,Sun Jan 04 00:11:04 +0000 2026,RT @litcapital: Someone should tell them the war is already over. It lasted 30 minutes and was done while they were sleeping lmao,neutral,0.2,,,,
+1998702680206672258,no_theme,zephyr_z9,analyst,Wed Dec 10 10:33:47 +0000 2025,RT @zephyr_z9: Lumentum is up 120% since then https://t.co/HJA9Vac76y,neutral,0.4,,,,
+2026394833745490060,no_theme,TheValueist,analyst,Tue Feb 24 20:32:31 +0000 2026,$XLU OTM leap call IV grinding higher. https://t.co/9NrrW8S9JD,neutral,0.4,,,,
+2014372466139845010,no_theme,stevehou,analyst,Thu Jan 22 16:19:55 +0000 2026,"One line from the Merz speech stood out: ""We cannot allow our European champions to continue being dependent on capital market outside Europe. Instead, they should be able to grow in Europe, they should be to finance in Europe, and they should be able to go public in Europe.""",neutral,0.4,,,,
+1991915973327401351,no_theme,zephyr_z9,analyst,Fri Nov 21 17:05:50 +0000 2025,Insane performance of Frontier Math,bullish,0.37,,,,
+2009601589032677479,no_theme,stevehou,analyst,Fri Jan 09 12:22:10 +0000 2026,Should the CES move to Macau to make things easier for everyone?,neutral,0.4,,,,
+1991610685630083082,no_theme,StockNews690137,aggregator,Thu Nov 20 20:52:44 +0000 2025,"we'll bounce tomorrow, these sell-the-news events are typically followed by a rebound the following day",neutral,0.4,,,,
+2007916902572802466,no_theme,zephyr_z9,analyst,Sun Jan 04 20:47:49 +0000 2026,"Teor is one of the best long form writers I have ever read
+It's a shame he doesn't write more",bullish,0.37,,,,
+2003894476327342565,no_theme,moninvestor,analyst,Wed Dec 24 18:24:08 +0000 2025,"I’m happy to see $ZETA getting some attention.
+
+YTD: +1.97%.
+
+The stock is incredibly undervalued. https://t.co/ewlcoNjLLO",bullish,0.37,,,,
+2022970201302827364,no_theme,zephyr_z9,analyst,Sun Feb 15 09:44:15 +0000 2026,"M9 shift
+The drill bit players benefit (Topoint, Union tools, Dtech) a lot
+Q glass for M9 supplied by Asahi Kasei, Shin Etsu, Feilihua",neutral,0.4,,,,
+2011045399599985124,no_theme,stevehou,analyst,Tue Jan 13 11:59:21 +0000 2026,RT @hkuppy: The rarely seen “Empire State Building” chart pattern…🤣 https://t.co/tIc58TtjjR,neutral,0.2,,,,
+2000553917881667635,no_theme,zephyr_z9,analyst,Mon Dec 15 13:09:57 +0000 2025,"It's a different and bigger base model
+They have switched the attention mechanism as well to improve reliability",neutral,0.4,,,,
+1997972089136132522,no_theme,zephyr_z9,analyst,Mon Dec 08 10:10:41 +0000 2025,"Interesting
+Eli Lily got another W",neutral,0.4,,,,
+2024508298620248208,no_theme,stevehou,analyst,Thu Feb 19 15:36:06 +0000 2026,It may be a wall of BRICS but if you look closely you see cracks are everywhere.,neutral,0.4,,,,
+2016965070534697125,no_theme,TheValueist,analyst,Thu Jan 29 20:02:00 +0000 2026,Looking at adding to $SATS on this sell-off. https://t.co/f1LINZ3G0o,bullish,0.37,,,,
+1992827896759742856,no_theme,zephyr_z9,analyst,Mon Nov 24 05:29:30 +0000 2025,wtf is Jiankui doing? Did Unc get access to an image generator?,neutral,0.4,,,,
+2024990358099108168,no_theme,stevehou,analyst,Fri Feb 20 23:31:38 +0000 2026,"RT @yassato3: 日本と中国の良好な関係に微力ながら貢献していきたいと心から思っています。
+このような投稿ありがとうございます。",neutral,0.4,,,,
+2001408596895052202,no_theme,TradexWhisperer,aggregator,Wed Dec 17 21:46:08 +0000 2025,RT @TradexWhisperer: 🟦 Over 250 charts were uploaded today. We want to make the best system in the world and help as many traders as possib…,neutral,0.4,,,,
+2021228471310000506,aggregators,TradexWhisperer,aggregator,Tue Feb 10 14:23:14 +0000 2026,"RT @TradexWhisperer: $MU Here's what Micron said about HBM4 during Q1 2026 earnings call:
+
+""Micron’s HBM4, with industry-leading speed over…",neutral,0.4,"earnings,semis",,,
+2014625249422147958,aggregators,StockNews690137,aggregator,Fri Jan 23 09:04:24 +0000 2026,RT @acrossthespread: 🇯🇵BOJ press conf: Ueda provides same amount of substance/content as that which is written in the policy statement itse…,neutral,0.4,"china_asia,options",,,
+2003302322705956892,aggregators,TradexWhisperer,aggregator,Tue Dec 23 03:11:07 +0000 2025,"RT @TradexWhisperer: 🔥 $MU Juggernaut Incoming. Get out of the way, bears. https://t.co/gOSrBF46dy",bullish,0.37,,,,
+2034755234623586357,aggregators,TradexWhisperer,aggregator,Thu Mar 19 22:13:46 +0000 2026,"$MU $EWY Micron, Samsung, and SK Hynix all posted strong quarters but Micron is the clear standout.
+
+A 74.4% gross margin puts it in a league of its own against Samsung's 47.2% and SK Hynix's 58%. 🤷‍♂️ https://t.co/P0Dlpwt58d",bullish,0.37,"china_asia,earnings,semis",,,
+2009871640621179224,aggregators,TradexWhisperer,aggregator,Sat Jan 10 06:15:15 +0000 2026,"🟦 $RKLB Fib 100% Next?
+
+(W) BLUE candles are rare and when they appear, they deliver 💰💶
+
+260+ Weekly Smart Candle Alerts. Free Trial:
+https://t.co/UOnxsgc8Ii https://t.co/dLAqJZEyAG",neutral,0.4,software,,,
+2002974147559981059,aggregators,TradexWhisperer,aggregator,Mon Dec 22 05:27:04 +0000 2025,"RT @TradexWhisperer: 🟦 $MU+$22 surge since the BLUE candle
+~$270 AH closing outside the upper BB (strength)
+Constructive volume surge backi…",bullish,0.37,,,,
+2006217477982667090,aggregators,StockNews690137,aggregator,Wed Dec 31 04:14:55 +0000 2025,"RT @plzbepatient: Why the hell is college sports a congressional priority when we are being invaded, raped, pillaged, and murdered",neutral,0.4,regulation,,,
+2025349241183342993,aggregators,StockNews690137,aggregator,Sat Feb 21 23:17:42 +0000 2026,RT @BillMelugin_: NEW: New York City is requiring multiple forms of ID for anyone who would like to register to be a paid emergency snow sh…,neutral,0.4,,,,
+2013777547549397063,aggregators,StockNews690137,aggregator,Wed Jan 21 00:55:56 +0000 2026,"if JGBs ease, and Trump softens his tone tomorrow, we could get a major rally tomorrow",bullish,0.37,,,,
+2015284463110934642,aggregators,StockNews690137,aggregator,Sun Jan 25 04:43:52 +0000 2026,"RT @SilkLifeMedSpa: My brother just went in and tried to sell 500 silver Eagles and the best deal they would give him was 90% of spot, and…",neutral,0.4,,,,
+2008323068406493313,aggregators,TradexWhisperer,aggregator,Mon Jan 05 23:41:47 +0000 2026,"RT @TradexWhisperer: $MU Micron is now the 24th largest company in the US, trailing just behind AMD and Costco.
+
+Yet it trades at one of th…",neutral,0.4,semis,,,
+2020309157258367397,aggregators,StockNews690137,aggregator,Sun Feb 08 01:30:13 +0000 2026,RT @krugermacro: The AI productivity boom is real and just getting started https://t.co/PEkyWUKVOi,bullish,0.37,macro,,,
+2030105300741558324,aggregators,StockNews690137,aggregator,Sat Mar 07 02:16:35 +0000 2026,RT @FirstSquawk: BREAKING: Fox News: A third U.S. Navy aircraft carrier strike group prepares to deploy for the Iran war.: Fox News,neutral,0.5,"geopolitics,options",,,
+2018908001487434016,aggregators,TradexWhisperer,aggregator,Wed Feb 04 04:42:31 +0000 2026,Will $GOOGL earnings tomorrow spark a bullish breakout in the tech sector?,bullish,0.73,"earnings,software",,,
+1994676522599530642,aggregators,TradexWhisperer,aggregator,Sat Nov 29 07:55:16 +0000 2025,"🟦 $VRT (D) BLUE Candel -&gt; Breakout 💰💶
+
+250+ Daily BLUE Candle Alerts. Free Trial:
+https://t.co/ZQDP5HCFyq https://t.co/epDZNUXtU4",bullish,0.37,,,,
+2012957226634187056,aggregators,StockNews690137,aggregator,Sun Jan 18 18:36:16 +0000 2026,"RT @macropotamus: EU readies €93bn tariffs in retaliation to Trump’s Greenland threat via @FT
+ https://t.co/C1fPFnQYH3",neutral,0.4,"geopolitics,macro,semis,trade_policy",,,
+2035827528305152478,aggregators,StockNews690137,aggregator,Sun Mar 22 21:14:41 +0000 2026,RT @samstein: I continue to be intrigued at the administration's decision to send Scott Bessent out to defend the war.,neutral,0.4,,,,
+2032225289632444805,aggregators,StockNews690137,aggregator,Thu Mar 12 22:40:40 +0000 2026,RT @McClellanOsc: NYSE's McClellan A-D Oscillator as of March 12 is now as oversold as what we saw with the April 2025 tariff crash. https:…,bearish,0.5,"geopolitics,trade_policy",,,
+1999736224869921105,aggregators,TradexWhisperer,aggregator,Sat Dec 13 07:00:43 +0000 2025,"RT @TradexWhisperer: 🔥 $PLTR Alex Karp on CNBC
+
+""Every single business is going to look at these financials and say, I want to be more like…",bullish,0.37,defense,,,
+2011612392774647913,aggregators,StockNews690137,aggregator,Thu Jan 15 01:32:23 +0000 2026,"HOLY FUCK #SILVER COLLAPSING $SLV ITS OVER, PANIC #SI $SLV $SI",neutral,0.4,,,,
+2001204296826978359,analysts_only,zephyr_z9,analyst,Wed Dec 17 08:14:19 +0000 2025,The Koreans need to export their cheap nuclear tech as much as possible,bullish,0.37,"china_asia,energy,geopolitics",,,
+2025660411840962720,analysts_only,zephyr_z9,analyst,Sun Feb 22 19:54:11 +0000 2026,Welp,neutral,0.1,,,,
+2031403461238313015,analysts_only,zephyr_z9,analyst,Tue Mar 10 16:15:01 +0000 2026,Nvidia will just upgrade Frame Gen for the next 2 years rather than releasing new GPUs,bullish,0.53,,,,
+2031556677447639130,analysts_only,TheValueist,analyst,Wed Mar 11 02:23:51 +0000 2026,I own $MU 1/21/28 c780. You decide what's right for you.,neutral,0.4,,,,
+1990934412574314623,analysts_only,stevehou,analyst,Wed Nov 19 00:05:28 +0000 2025,Who’s more scared of being wrong now?,neutral,0.4,,,,
+2004710263228858771,analysts_only,TheValueist,analyst,Sat Dec 27 00:25:47 +0000 2025,"$NVDA $MU $SNDK Weka @weka The post makes 2 core assertions: first, that WEKA’s Augmented Memory Grid (AMG) effectively “arbitrages” low-cost NAND flash accessed via NVMe to relieve constraints imposed by expensive, capacity-limited HBM and DRAM; second, that AMG’s value in",bearish,0.37,"energy,semis,supply_chain",,,
+2030779718253846573,analysts_only,citrini,analyst,Sun Mar 08 22:56:29 +0000 2026,A very small price. Like maybe a 1-2% increase to all prices. Never been an issue before. https://t.co/iUmIHEz7Da,neutral,0.4,,,,
+1998456731362283883,analysts_only,stevehou,analyst,Tue Dec 09 18:16:28 +0000 2025,🤣,neutral,0.1,,,,
+2031175321748385992,analysts_only,aleabitoreddit,analyst,Tue Mar 10 01:08:28 +0000 2026,"Does nobody else see the parallels to $HIMS and $META and $HOOD? 
+
+$HIMS literally just bought out the largest players around the world:
+
+- Zava (Europe/UK)
+- Livewell (Canada)
+- Eucalyptus (Australia/Japan)
+
+Without antitrust blocking it? 
+
+$META did that a decade ago with https://t.co/DW61Y5NjIY",bullish,0.73,"china_asia,regulation",,,
+2033763003842048384,analysts_only,crux_capital_,analyst,Tue Mar 17 04:31:00 +0000 2026,"Ok I've got another one for you guys...
+$MTSI $CRDO $LWLG $SIVE $SMTC
+
+It's a company I never talk about, but am invested in.
+
+Again, it's not necessarily in the tickers above.
+
+It's increasingly becoming more of an optics play. 
+
+Drop your best guess down below.
+
+If you get it",neutral,0.4,semis,,,
+2032520685088649348,analysts_only,TheValueist,analyst,Fri Mar 13 18:14:28 +0000 2026,Search my timeline. I’ve shared much information on $AEHR,neutral,0.4,,,,
+1995293459306160153,analysts_only,zephyr_z9,analyst,Mon Dec 01 00:46:46 +0000 2025,"The demand forecast is stupidly wrong
+(Mis)Information never learns",neutral,0.4,earnings,,,
+2029200770437132455,analysts_only,zephyr_z9,analyst,Wed Mar 04 14:22:19 +0000 2026,"Crazy move by Apple
+This will sell like hot cakes",neutral,0.4,consumer,,,
+2029632913357066614,analysts_only,TheValueist,analyst,Thu Mar 05 18:59:29 +0000 2026,"$NVDA Revenue Analysis by Geography
+
+The United States dominated NVIDIA's fiscal 2026 revenue, accounting for nearly two-thirds (62.6%) of the company's $215.9 billion in total revenue. This concentration reflects the massive AI infrastructure investments by U.S. hyperscale cloud https://t.co/FdqlOUOdmN",bullish,0.37,"ai_infra,macro,semis,software",,,
+1992940448428736807,analysts_only,TheValueist,analyst,Mon Nov 24 12:56:44 +0000 2025,"RT @Compounds365: @TheValueist Another awesome post, thx",neutral,0.4,,,,
+2029101407924879870,analysts_only,zephyr_z9,analyst,Wed Mar 04 07:47:29 +0000 2026,"So Lord Zuck poached the head of Qwen Code
+Splitting the model development team into 4 is a really stupid decision",neutral,0.4,,,,
+2004908340481261819,analysts_only,zephyr_z9,analyst,Sat Dec 27 13:32:52 +0000 2025,"""Cluster-level efficiency is 5–10% of chip specs once you account for MFU, power distribution, and
+fleet mix.""
+
+Big if TRUE https://t.co/lWG4uVe8lJ",neutral,0.4,"energy,semis",,,
+2001547972786458646,analysts_only,jukan05,analyst,Thu Dec 18 06:59:58 +0000 2025,"GFHK) Memory Supercycle: Time for a Brief Pause
+
+After a strong run in stock prices, we are turning more cautious on short-term memory cycle, especially for NAND. The key concern is weakening consumer electronics demand due to rising BOM costs. We are seeing major local Android",bearish,0.53,semis,,,
+2013402299654373759,analysts_only,jukan05,analyst,Tue Jan 20 00:04:50 +0000 2026,Worth reading,neutral,0.1,,,,
+2024557394920165856,analysts_only,crux_capital_,analyst,Thu Feb 19 18:51:12 +0000 2026,Is $LASR the $LITE of Defense? https://t.co/yRYrka052D,neutral,0.4,semis,,,
