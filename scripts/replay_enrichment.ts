@@ -30,6 +30,7 @@ interface Args {
   idsPath: string;
   outPath: string;
   batchSize: number;
+  model: string;
 }
 
 function parseArgs(): Args {
@@ -38,6 +39,7 @@ function parseArgs(): Args {
   let idsPath = 'qa/sentiment_v1.csv';
   let outPath = `qa/replay_${Date.now()}.csv`;
   let batchSize = 10;
+  let model = 'anthropic/claude-haiku-4.5';
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--db' && args[i + 1]) {
       dbPath = args[++i];
@@ -47,48 +49,49 @@ function parseArgs(): Args {
       outPath = args[++i];
     } else if (args[i] === '--batch-size' && args[i + 1]) {
       batchSize = parseInt(args[++i], 10);
+    } else if (args[i] === '--model' && args[i + 1]) {
+      model = args[++i];
     }
   }
-  return { dbPath, idsPath, outPath, batchSize };
+  return { dbPath, idsPath, outPath, batchSize, model };
 }
 
 function readTweetIds(idsPath: string): string[] {
   const raw = readFileSync(idsPath, 'utf8');
-  const lines = raw.split(/\r?\n/).filter(l => l.trim().length > 0);
-  if (lines.length === 0) return [];
+  if (!raw.trim()) return [];
 
-  // Detect CSV: first line contains a "tweet_id" header
-  if (lines[0].toLowerCase().includes('tweet_id')) {
-    const header = parseCsvLine(lines[0]);
-    const idCol = header.findIndex(h => h.toLowerCase() === 'tweet_id');
-    if (idCol === -1) {
-      throw new Error(
-        `Header has 'tweet_id' substring but no 'tweet_id' column: ${lines[0]}`,
-      );
-    }
-    const ids: string[] = [];
-    for (let i = 1; i < lines.length; i++) {
-      const cells = parseCsvLine(lines[i]);
-      if (cells[idCol]) ids.push(cells[idCol]);
-    }
-    return ids;
+  // Detect CSV: first non-empty content includes a tweet_id header
+  // before the first newline OR the file is multi-line CSV with quoted
+  // text columns containing embedded newlines.
+  const firstLineEnd = raw.indexOf('\n');
+  const firstLine = (firstLineEnd === -1 ? raw : raw.slice(0, firstLineEnd))
+    .toLowerCase();
+  if (firstLine.includes('tweet_id')) {
+    const rows = parseCsv(raw);
+    return rows
+      .map(r => r.tweet_id ?? '')
+      .filter(id => id.length > 0);
   }
   // Plain text: one ID per line
-  return lines.map(l => l.trim());
+  return raw
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(l => l.length > 0);
 }
 
-// Minimal CSV line parser that handles quoted fields with escaped quotes
-// and embedded commas/newlines. We don't support multi-line quoted fields
-// in the ID parser (we expect ids to be single-line); the QA CSV's text
-// column may have newlines but the tweet_id column never does.
-function parseCsvLine(line: string): string[] {
-  const cells: string[] = [];
+// Full CSV parser that correctly handles multi-line quoted fields, escaped
+// quotes ("") and embedded commas. The previous line-based parser broke on
+// the QA CSV because tweet text often contains literal newlines, which made
+// it count text fragments as bogus "tweet_id" rows.
+function parseCsv(text: string): Array<Record<string, string>> {
+  const rows: string[][] = [];
+  let cur: string[] = [];
   let cell = '';
   let inQuotes = false;
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i];
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
     if (inQuotes) {
-      if (ch === '"' && line[i + 1] === '"') {
+      if (ch === '"' && text[i + 1] === '"') {
         cell += '"';
         i++;
       } else if (ch === '"') {
@@ -97,18 +100,32 @@ function parseCsvLine(line: string): string[] {
         cell += ch;
       }
     } else {
-      if (ch === ',') {
-        cells.push(cell);
-        cell = '';
-      } else if (ch === '"' && cell.length === 0) {
+      if (ch === '"' && cell.length === 0) {
         inQuotes = true;
-      } else {
+      } else if (ch === ',') {
+        cur.push(cell);
+        cell = '';
+      } else if (ch === '\n') {
+        cur.push(cell);
+        rows.push(cur);
+        cur = [];
+        cell = '';
+      } else if (ch !== '\r') {
         cell += ch;
       }
     }
   }
-  cells.push(cell);
-  return cells;
+  if (cell.length > 0 || cur.length > 0) {
+    cur.push(cell);
+    rows.push(cur);
+  }
+  if (rows.length === 0) return [];
+  const header = rows[0];
+  return rows.slice(1).filter(r => r.length > 1).map(r => {
+    const o: Record<string, string> = {};
+    for (let i = 0; i < header.length; i++) o[header[i]] = r[i] ?? '';
+    return o;
+  });
 }
 
 function csvEscape(value: unknown): string {
@@ -158,6 +175,7 @@ const HAIKU_OUTPUT_COST_PER_M = 5.0;
 async function callHaiku(
   apiKey: string,
   tweets: DbTweet[],
+  model: string,
 ): Promise<{ result: HaikuBatchResponse; inputTokens: number; outputTokens: number }> {
   const client = getOpenRouterClient(apiKey);
   const payload = tweets.map(t => ({
@@ -167,7 +185,7 @@ async function callHaiku(
     created_at: t.created_at,
   }));
   const response = await client.chat.send({
-    model: 'anthropic/claude-haiku-4.5',
+    model,
     maxTokens: 8192,
     messages: [
       { role: 'system' as const, content: ENRICHMENT_SYSTEM },
@@ -195,7 +213,7 @@ async function callHaiku(
 }
 
 async function main(): Promise<void> {
-  const { dbPath, idsPath, outPath, batchSize } = parseArgs();
+  const { dbPath, idsPath, outPath, batchSize, model } = parseArgs();
   const apiKey = env.OPENROUTER_API_KEY;
   if (!apiKey) {
     console.error('Missing OPENROUTER_API_KEY env var.');
@@ -204,6 +222,7 @@ async function main(): Promise<void> {
 
   const ids = readTweetIds(idsPath);
   console.error(`[replay] Loaded ${ids.length} tweet IDs from ${idsPath}`);
+  console.error(`[replay] Using model: ${model}`);
   if (ids.length === 0) {
     console.error('[replay] No IDs to replay — exiting.');
     return;
@@ -271,7 +290,7 @@ async function main(): Promise<void> {
       `[replay] Batch ${batchNum}/${totalBatches} (${batch.length} tweets)... `,
     );
     try {
-      const { result, inputTokens, outputTokens } = await callHaiku(apiKey, batch);
+      const { result, inputTokens, outputTokens } = await callHaiku(apiKey, batch, model);
       totalIn += inputTokens;
       totalOut += outputTokens;
       const map = new Map<string, HaikuTweetResult>();
