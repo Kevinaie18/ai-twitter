@@ -32,7 +32,9 @@ interface HaikuTweetResult {
   };
   topic_description?: string;
   themes: string[];
-  sentiment: 'bullish' | 'bearish' | 'neutral';
+  // "no_signal" is accepted from the prompt but collapsed to "neutral"
+  // with confidence 0.15 before storage (see VALID_SENTIMENTS handler).
+  sentiment: 'bullish' | 'bearish' | 'neutral' | 'no_signal';
   sentiment_confidence: number;
   sentiment_reasoning?: string;
   summary: string;
@@ -373,8 +375,14 @@ export async function enrichBatch(
     }
 
     try {
-      // Validate Haiku data against allowed values (LLM trust boundary)
-      const VALID_SENTIMENTS = new Set(['bullish', 'bearish', 'neutral']);
+      // Validate Haiku data against allowed values (LLM trust boundary).
+      // The prompt emits 4 classes including "no_signal" for tweets that
+      // carry no investable take (bare RTs, fragments, news relays).
+      // The DB schema only stores 3 classes, so we collapse "no_signal"
+      // into ("neutral", confidence=0.15). The sentinel confidence value
+      // lets later phases filter no_signal out of consensus voting via
+      // `WHERE sentiment='neutral' AND sentiment_confidence < 0.2`.
+      const VALID_SENTIMENTS = new Set(['bullish', 'bearish', 'neutral', 'no_signal']);
 
       if (
         !haikuData.sentiment ||
@@ -383,6 +391,11 @@ export async function enrichBatch(
         throw new Error(
           `Invalid Haiku data for tweet ${tweet.id}: missing or invalid sentiment`,
         );
+      }
+
+      if (haikuData.sentiment === 'no_signal') {
+        haikuData.sentiment = 'neutral';
+        haikuData.sentiment_confidence = 0.15;
       }
 
       // Ensure themes is an array (empty is valid — non-financial tweets exist)

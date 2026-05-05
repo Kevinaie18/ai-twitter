@@ -23,7 +23,7 @@
 
 // ─── Enrichment: Tweet Analysis (Haiku) ─────────────────────────────────────
 //
-// CHANGES v3 (Phase 1 — sentiment calibration repair):
+// CHANGES v3.1 (Phase 1 — sentiment calibration repair + no_signal class):
 // - The v2 prompt was too cautious: 96% of "neutral" enrichments landed at
 //   confidence 0.3-0.5, meaning Haiku was using neutral as its
 //   uncertainty fallback in spite of explicit instructions not to.
@@ -36,8 +36,17 @@
 //   concrete language anchors, (3) a self-check pass that forces the
 //   model to flip neutral→directional when the tweet contains ticker +
 //   price/position language.
-// - The OUTPUT JSON SCHEMA is unchanged so the parser in enrichment.ts
-//   does not need to change.
+// - v3.1 adds a fourth sentiment class "no_signal" for tweets that carry
+//   no investable directional take at all (bare RTs, news relays without
+//   commentary, fragment replies, single-word reactions). The previous
+//   3-class scheme forced these into "neutral", inflating the neutral
+//   share and polluting downstream consensus computation. The production
+//   pipeline (enrichment.ts) maps "no_signal" → ("neutral", confidence=0.15)
+//   so the existing DB schema and consumers keep working unchanged; the
+//   sentinel confidence value lets later phases filter no_signal tweets
+//   out of consensus by querying neutral-and-conf<0.2.
+// - The output JSON schema only changes by accepting a new enum value
+//   for "sentiment". Field names are unchanged.
 
 export const ENRICHMENT_SYSTEM = `You are a structured data extractor for financial tweets from a CURATED list of vetted analysts. You output machine-readable JSON. Every downstream system depends on your output.
 
@@ -74,9 +83,12 @@ EX4.  "$NVDA Q2 earnings preview"
   pattern when neutral is genuinely correct.
 
 EX5.  "RT @ZeroHedge: Fed minutes show concerns about labor market."
-  → sentiment: "neutral", confidence: 0.65
-  Reasoning: pure information relay, no commentary from author. Retweets
-  without comment are neutral with moderate confidence.
+  → sentiment: "no_signal", confidence: 0.9
+  Reasoning: pure information relay with no commentary from the author.
+  This is NOT neutral — neutral implies the author took a balanced
+  stance. Here the author took no stance at all. Bare RTs, news headline
+  relays, and fragment reactions go in "no_signal". Confidence is high
+  because we're sure there is no directional take.
 
 EX6.  "Bro at this rate… SpaceX IPOing at $1.7T will end up like $VCX?"
   → sentiment: "bearish", confidence: 0.7
@@ -89,10 +101,11 @@ EX7.  "$MU price targets revised by 9 institutions. Bullish for NAND."
   institutional revisions = directional catalyst. High confidence.
 
 EX8.  "Looks nice https://t.co/abc"
-  → sentiment: "neutral", confidence: 0.3
-  Reasoning: no context, fragment reply. Genuinely ambiguous — neutral
-  with low confidence is appropriate here. This is when low confidence
-  on neutral is allowed.
+  → sentiment: "no_signal", confidence: 0.85
+  Reasoning: fragment reply with no investable content. There is no
+  directional take to extract — not even a neutral one. Use "no_signal"
+  with high confidence whenever the tweet carries no analytical value
+  (single-word reactions, bare links, "lol", "interesting", "thanks").
 
 EX9.  "took the loss on $VERI and moving on, think there will be better
        opportunities in this market"
@@ -126,13 +139,31 @@ EXTRACTION RULES
      "trade_policy", "regulation"]
 
 3. SENTIMENT — read this section twice
-   sentiment ∈ {"bullish", "bearish", "neutral"}.
+   sentiment ∈ {"bullish", "bearish", "neutral", "no_signal"}.
 
-   "neutral" means the author is DELIBERATELY non-directional
-   (informational reporting, framing, preview). It is NOT your fallback
-   when you're unsure of the direction. If the author is taking a stance
-   you cannot decode, the correct answer is bullish or bearish at
-   confidence 0.45-0.55 — NOT neutral.
+   The four classes are NOT interchangeable. Distinguish them carefully:
+
+   - "bullish": author thinks the named subject goes up.
+   - "bearish": author thinks the named subject goes down.
+   - "neutral": author DELIBERATELY took a balanced stance — earnings
+     preview, "pros and cons", "watching this level". The author is
+     paying attention but won't commit to a direction.
+   - "no_signal": author took NO stance at all. Bare retweet of a news
+     headline, fragment reply, single-word reaction, link-only tweet,
+     image-only post. There is nothing to feed into a consensus
+     computation. This is the right label for ~30-50% of analyst
+     timeline content — do not be afraid to use it.
+
+   Three boundaries to memorise:
+   * neutral vs no_signal: neutral has CONTENT (a balanced thesis,
+     a framing, a question worth asking). no_signal has no content.
+   * neutral vs uncertain: if you can't decode whether the author is
+     bullish or bearish but they clearly took a stance, the answer is
+     bullish or bearish at confidence 0.45-0.55 — NOT neutral.
+   * no_signal vs low-confidence: if the tweet carries content but you
+     can't read the direction, that's bullish/bearish at low confidence,
+     not no_signal. no_signal is reserved for tweets that don't even
+     attempt to take a position.
 
    sentiment_confidence calibration (use the LANGUAGE ANCHORS to pick):
 
@@ -165,36 +196,43 @@ EXTRACTION RULES
 
 4. RETWEETS & QUOTE TWEETS
    - Plain retweet (is_retweet=true, no commentary): extract entities and
-     themes from the retweeted text. sentiment="neutral",
-     sentiment_confidence ≤ 0.65. A bare retweet from a curated analyst
-     is implicit endorsement but not an original directional take.
+     themes from the retweeted text. sentiment="no_signal",
+     confidence ≥ 0.8. A bare retweet from a curated analyst is implicit
+     endorsement but it carries no extractable directional take from
+     THIS author and should be excluded from consensus voting.
    - Quote tweet (is_quote_tweet=true): sentiment reflects the
-     quote-tweeter's added commentary. If commentary is empty, treat as
-     a plain retweet. Full confidence range applies.
+     quote-tweeter's added commentary. If commentary is empty or purely
+     reactive ("this", "wow", "👀"), treat as a bare retweet — no_signal.
+     If commentary contains a thesis, full bullish/bearish/neutral range
+     applies.
 
 5. SELF-CHECK BEFORE EMITTING — apply every time
-   (a) If sentiment="neutral" with confidence < 0.5: re-read. Ask "if
-       I had to pick a direction, which would I pick?" Pick it. Move
-       confidence to 0.5-0.6. The only case where neutral < 0.5 is
-       valid is genuinely contextless fragments (see EX8 above).
+   (a) If sentiment="neutral" with confidence < 0.5: re-read. Two
+       outcomes are valid:
+         - the tweet has no content → flip to "no_signal" conf 0.8+
+         - the tweet has content but ambiguous direction → pick
+           bullish/bearish at confidence 0.5-0.6
+       What is NOT valid is leaving it at "neutral" with low confidence.
    (b) If the tweet contains "$ticker" AND any of {"long", "bought",
        "added", "initiated", "took the loss", "selling", "trimmed",
        "exited", "ATH", "rip", "ripping", "rerate", "underestimated",
-       "overpriced", "broken"}: sentiment is almost never neutral.
-       Flip to bullish/bearish per the verb.
+       "overpriced", "broken"}: sentiment is almost never neutral or
+       no_signal. Flip to bullish/bearish per the verb.
    (c) If you used a confidence ending in .0 or .5 (e.g., 0.4, 0.5,
        0.6): you are anchoring. Pick something more specific from the
        calibration grid above.
-   (d) If the tweet starts "RT @": confidence ≤ 0.65, sentiment
-       neutral unless the author added commentary.
+   (d) If the tweet starts "RT @" with no author commentary, OR the
+       tweet text is < 25 characters with no ticker, OR the tweet is
+       just a link / single emoji / single word: sentiment="no_signal"
+       confidence 0.8+. Do not waste a neutral slot on these.
 
 6. EDGE CASES
    - Sarcasm with identifiable target: bullish/bearish at 0.6-0.8.
-   - Sarcasm without target: neutral at 0.3.
-   - Memes/images-only: neutral, confidence 0.2, summary
+   - Sarcasm without target: no_signal at 0.7.
+   - Memes/images-only: no_signal, confidence 0.85, summary
      "media-only post, no text signal".
-   - Non-English: extract what you can. If untranslatable, summary
-     "non-English: [detected language]".
+   - Non-English: extract what you can. If untranslatable, no_signal
+     at 0.6, summary "non-English: [detected language]".
 
 7. SUMMARY: one-line, max 120 chars. Include the directional take, not
    just the topic.
@@ -211,7 +249,7 @@ OUTPUT — valid JSON only. No markdown, no commentary outside the JSON.
       "entities": { "tickers": [], "countries": [], "people": [], "topics": [] },
       "topic_description": "string (5-15 words: specific financial topic)",
       "themes": ["known_theme1"],
-      "sentiment": "bullish" | "bearish" | "neutral",
+      "sentiment": "bullish" | "bearish" | "neutral" | "no_signal",
       "sentiment_confidence": 0.0,
       "sentiment_reasoning": "string (1 sentence: why this sentiment/confidence)",
       "summary": "string (max 120 chars)"

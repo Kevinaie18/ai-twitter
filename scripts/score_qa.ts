@@ -97,7 +97,12 @@ function parseCsv(text: string): Array<Record<string, string>> {
   });
 }
 
-const SENTIMENTS = ['bullish', 'bearish', 'neutral'] as const;
+// 4 classes: the production DB stores 3 (bullish/bearish/neutral) but the
+// prompt and QA labels use a 4th "no_signal" class for tweets that carry
+// no directional take at all (bare RTs, news relays, fragments). The
+// scorer treats no_signal as a first-class label so we can see whether
+// the prompt successfully separates it from real "neutral" stances.
+const SENTIMENTS = ['bullish', 'bearish', 'neutral', 'no_signal'] as const;
 type Sentiment = (typeof SENTIMENTS)[number];
 
 interface ConfusionMatrix {
@@ -110,7 +115,7 @@ interface ConfusionMatrix {
 function newMatrix(): ConfusionMatrix {
   const counts = {} as ConfusionMatrix['counts'];
   for (const e of SENTIMENTS) {
-    counts[e] = { bullish: 0, bearish: 0, neutral: 0 };
+    counts[e] = { bullish: 0, bearish: 0, neutral: 0, no_signal: 0 };
   }
   return { counts, total: 0, correct: 0 };
 }
@@ -138,7 +143,8 @@ function classMetrics(m: ConfusionMatrix, c: Sentiment): ClassMetrics {
       fn += m.counts[c][other];
     }
   }
-  const support = m.counts[c].bullish + m.counts[c].bearish + m.counts[c].neutral;
+  const support =
+    m.counts[c].bullish + m.counts[c].bearish + m.counts[c].neutral + m.counts[c].no_signal;
   const precision = tp + fp === 0 ? 0 : tp / (tp + fp);
   const recall = tp + fn === 0 ? 0 : tp / (tp + fn);
   const f1 = precision + recall === 0 ? 0 : (2 * precision * recall) / (precision + recall);
@@ -152,11 +158,11 @@ function fmtMatrix(label: string, m: ConfusionMatrix): string {
   lines.push(`Accuracy: **${(acc * 100).toFixed(1)}%** (${m.correct}/${m.total})\n`);
   lines.push('Confusion matrix (rows = expected, cols = predicted):');
   lines.push('');
-  lines.push('| expected ↓ / pred → | bullish | bearish | neutral |');
-  lines.push('|---|---|---|---|');
+  lines.push('| expected ↓ / pred → | bullish | bearish | neutral | no_signal |');
+  lines.push('|---|---|---|---|---|');
   for (const e of SENTIMENTS) {
     lines.push(
-      `| ${e} | ${m.counts[e].bullish} | ${m.counts[e].bearish} | ${m.counts[e].neutral} |`,
+      `| ${e} | ${m.counts[e].bullish} | ${m.counts[e].bearish} | ${m.counts[e].neutral} | ${m.counts[e].no_signal} |`,
     );
   }
   lines.push('');
@@ -193,7 +199,23 @@ function parseThemes(s: string | undefined): Set<string> {
 }
 
 function isSentiment(s: string): s is Sentiment {
-  return s === 'bullish' || s === 'bearish' || s === 'neutral';
+  return (
+    s === 'bullish' || s === 'bearish' || s === 'neutral' || s === 'no_signal'
+  );
+}
+
+// The current production DB only stores 3 classes (no_signal is a v3.1
+// addition). When comparing the BEFORE column (current_sentiment), we map
+// "neutral with confidence < 0.2" back to no_signal so the comparison is
+// fair to the new schema. For the AFTER column we trust the prompt output.
+function normalizeBeforeSentiment(
+  raw: string,
+  confidence: number,
+): Sentiment | null {
+  const s = raw.trim().toLowerCase();
+  if (!isSentiment(s)) return null;
+  if (s === 'neutral' && confidence < 0.2) return 'no_signal';
+  return s;
 }
 
 function main(): void {
@@ -215,6 +237,7 @@ function main(): void {
     bullish: { lt05: 0, total: 0, sum: 0 },
     bearish: { lt05: 0, total: 0, sum: 0 },
     neutral: { lt05: 0, total: 0, sum: 0 },
+    no_signal: { lt05: 0, total: 0, sum: 0 },
   } as Record<Sentiment, { lt05: number; total: number; sum: number }>;
 
   // Theme metrics
@@ -253,9 +276,11 @@ function main(): void {
     }
 
     const beforeRaw = (lbl.current_sentiment || '').trim().toLowerCase();
+    const beforeConf = parseFloat(lbl.current_confidence) || 0;
     const afterRaw = (replay.replay_sentiment || '').trim().toLowerCase();
 
-    if (isSentiment(beforeRaw)) addToMatrix(beforeMatrix, expected, beforeRaw);
+    const beforeNorm = normalizeBeforeSentiment(beforeRaw, beforeConf);
+    if (beforeNorm) addToMatrix(beforeMatrix, expected, beforeNorm);
     if (isSentiment(afterRaw)) {
       addToMatrix(afterMatrix, expected, afterRaw);
       const conf = parseFloat(replay.replay_confidence) || 0;
@@ -288,7 +313,7 @@ function main(): void {
     const sb =
       stratumBreakdown.get(stratum) ?? { total: 0, before_correct: 0, after_correct: 0 };
     sb.total++;
-    if (isSentiment(beforeRaw) && beforeRaw === expected) sb.before_correct++;
+    if (beforeNorm && beforeNorm === expected) sb.before_correct++;
     if (isSentiment(afterRaw) && afterRaw === expected) sb.after_correct++;
     stratumBreakdown.set(stratum, sb);
   }

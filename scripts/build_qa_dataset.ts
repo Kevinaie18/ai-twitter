@@ -24,9 +24,23 @@
 //   current_sentiment, current_confidence, current_themes,
 //   expected_sentiment, expected_themes, notes
 //
-// Fill `expected_sentiment` (bullish | bearish | neutral) and `expected_themes`
-// (comma-separated subset of the canonical theme registry, may be empty)
-// for every row. `notes` is optional but useful for ambiguous cases.
+// Fill `expected_sentiment` and `expected_themes` for every row. `notes` is
+// optional but useful for ambiguous cases.
+//
+// expected_sentiment ∈ {bullish, bearish, neutral, no_signal}:
+//   - bullish / bearish: author thinks the named subject goes up / down
+//   - neutral: author DELIBERATELY took a balanced stance (preview,
+//             pros-and-cons, "watching this level"). Author has content
+//             but won't commit to a direction.
+//   - no_signal: author took NO stance at all. Bare retweet of a news
+//             headline, fragment reply, single-word reaction, link-only
+//             tweet, image-only post, "looks nice", "interesting", "lol".
+//             Use this whenever forcing the tweet into bullish/bearish/
+//             neutral would be making something up. Estimated to apply
+//             to 30-50% of analyst timeline content.
+//
+// expected_themes: comma-separated subset of the canonical theme registry,
+// may be empty for non-financial / no_signal tweets.
 
 import Database from 'better-sqlite3';
 import { writeFileSync } from 'node:fs';
